@@ -2,6 +2,11 @@
 
 class CreateAndAssignStudentsJob < ApplicationJob
   include GoodJob::ActiveJobExtensions::Batches
+
+  retry_on StandardError, attempts: 3 do |_job, e|
+    Sentry.capture_exception(e)
+  end
+
   include GoodJob::ActiveJobExtensions::Concurrency
 
   BATCH_SIZE = 20
