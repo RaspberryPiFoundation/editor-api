@@ -27,6 +27,11 @@ module Api
       end
     end
 
+    def destroy
+      teacher = @school.roles.teacher.find_by!(user_id: params.expect(:id))
+      teacher.archive!
+    end
+
     private
 
     def school_teacher_params
