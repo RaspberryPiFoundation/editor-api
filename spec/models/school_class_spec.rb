@@ -383,6 +383,19 @@ RSpec.describe SchoolClass, :versioning do
     end
   end
 
+  describe '#destroy' do
+    it 'can be destroyed when it has an archived class teacher' do
+      other_teacher = create(:teacher, school:)
+      school_class = create(:school_class, teacher_ids: [teacher.id, other_teacher.id], school:)
+      ClassTeacher.find_by(school_class:, teacher_id: other_teacher.id).archive!
+
+      # Reload so the teachers association isn't cached from the factory
+      described_class.find(school_class.id).destroy!
+
+      expect(ClassTeacher.unscoped.where(school_class_id: school_class.id)).to be_empty
+    end
+  end
+
   describe 'auditing' do
     subject(:school_class) { create(:school_class, teacher_ids: [teacher.id], school:) }
 

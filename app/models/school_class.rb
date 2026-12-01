@@ -25,6 +25,8 @@ class SchoolClass < ApplicationRecord
 
   validates :import_id, uniqueness: { scope: %i[school_id import_origin] }, if: -> { import_id.present? }
 
+  before_destroy { ClassTeacher.unscoped.where(school_class_id: id).delete_all }
+
   has_paper_trail(
     meta: {
       meta_school_id: ->(cm) { cm.school&.id }
