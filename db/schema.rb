@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_24_143007) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_01_113157) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pgcrypto"
@@ -44,12 +44,12 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_24_143007) do
   end
 
   create_table "ai_hints", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
-    t.datetime "created_at", null: false
-    t.text "hint"
-    t.jsonb "input"
-    t.string "status", default: "pending", null: false
-    t.datetime "updated_at", null: false
     t.uuid "user_id", null: false
+    t.string "status", default: "pending", null: false
+    t.jsonb "input"
+    t.text "hint"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
     t.index ["user_id"], name: "index_ai_hints_on_user_id"
   end
 
@@ -68,6 +68,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_24_143007) do
     t.uuid "school_class_id", null: false
     t.uuid "teacher_id", null: false
     t.datetime "updated_at", null: false
+    t.datetime "archived_at"
     t.index ["school_class_id", "teacher_id"], name: "index_class_teachers_on_school_class_id_and_teacher_id", unique: true
     t.index ["school_class_id"], name: "index_class_teachers_on_school_class_id"
     t.index ["teacher_id"], name: "index_class_teachers_on_teacher_id"
@@ -165,7 +166,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_24_143007) do
     t.datetime "updated_at", null: false
     t.index ["active_job_id", "created_at"], name: "index_good_job_executions_on_active_job_id_and_created_at"
     t.index ["concurrency_key"], name: "index_good_job_executions_on_concurrency_key"
-t.index ["created_at"], name: "index_good_job_executions_on_created_at"
+    t.index ["created_at"], name: "index_good_job_executions_on_created_at"
     t.index ["process_id", "created_at"], name: "index_good_job_executions_on_process_id_and_created_at"
     t.index ["scheduled_at"], name: "index_good_job_executions_on_scheduled_at"
   end
@@ -264,11 +265,11 @@ t.index ["created_at"], name: "index_good_job_executions_on_created_at"
     t.datetime "accepted_at"
     t.datetime "created_at", null: false
     t.string "email_address"
-        t.uuid "nominated_user_id"
+    t.uuid "nominated_user_id"
     t.uuid "requested_by_user_id"
-t.uuid "school_id", null: false
+    t.uuid "school_id", null: false
     t.string "status", default: "pending", null: false
-t.datetime "updated_at", null: false
+    t.datetime "updated_at", null: false
     t.boolean "admin_initiated", default: false, null: false
     t.index ["school_id"], name: "index_ownership_transfers_on_school_id"
     t.index ["school_id"], name: "index_ownership_transfers_on_school_id_when_pending", unique: true, where: "((status)::text = 'pending'::text)"
@@ -448,10 +449,10 @@ t.datetime "updated_at", null: false
   end
 
   create_table "user_settings", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
-    t.datetime "created_at", null: false
-    t.jsonb "settings", default: {}, null: false
-    t.datetime "updated_at", null: false
     t.uuid "user_id", null: false
+    t.jsonb "settings", default: {}, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
     t.index ["user_id"], name: "index_user_settings_on_user_id", unique: true
   end
 
