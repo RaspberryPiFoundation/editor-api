@@ -21,10 +21,10 @@ class ClassTeacher < ApplicationRecord
   )
 
   # Re-sync the parent SchoolClass on add/remove so its synced teacher/member counts
-  # stay current. Only :create syncs the ClassTeacher itself — a destroyed record has
-  # nothing to publish.
+  # stay current. The ClassTeacher itself syncs on :create and :update (archiving sets archived_at);
+  # a destroyed record has nothing to publish.
   after_commit :enqueue_school_class_sync, on: %i[create destroy], if: -> { FeatureFlags.salesforce_sync? }
-  after_commit :enqueue_class_teacher_sync, on: :create, if: -> { FeatureFlags.salesforce_sync? }
+  after_commit :enqueue_class_teacher_sync, on: %i[create update], if: -> { FeatureFlags.salesforce_sync? }
 
   def user_id
     teacher_id

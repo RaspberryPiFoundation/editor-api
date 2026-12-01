@@ -36,6 +36,14 @@ RSpec.describe ClassTeacher do
         .and have_enqueued_job(Salesforce::ClassTeacherSyncJob)
     end
 
+    it 'enqueues class-teacher sync when a class teacher is archived' do
+      class_teacher = create(:class_teacher, school_class:, teacher_id: another_teacher.id)
+      clear_enqueued_jobs
+
+      expect { class_teacher.archive! }
+        .to have_enqueued_job(Salesforce::ClassTeacherSyncJob).with(class_teacher_id: class_teacher.id)
+    end
+
     it 'enqueues classroom sync but not class-teacher sync when a class teacher is destroyed' do
       class_teacher = create(:class_teacher, school_class:, teacher_id: another_teacher.id)
       clear_enqueued_jobs
