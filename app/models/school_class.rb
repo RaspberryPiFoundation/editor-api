@@ -16,7 +16,7 @@ class SchoolClass < ApplicationRecord
   validates :code, uniqueness: { scope: :school_id }, presence: true, format: { with: /\d\d-\d\d-\d\d/, allow_nil: false }
   validates :join_code, uniqueness: true, presence: true, format: { with: JoinCodeGenerator::FORMAT_REGEX, allow_nil: false }
   validate :code_cannot_be_changed
-  validate :school_class_has_at_least_one_teacher
+  validate :school_class_has_at_least_one_teacher, on: %i[create import]
 
   enum :import_origin, { google_classroom: 0 }, validate: { allow_nil: true }
 
