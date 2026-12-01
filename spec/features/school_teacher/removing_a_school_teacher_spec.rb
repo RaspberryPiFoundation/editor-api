@@ -27,6 +27,23 @@ RSpec.describe 'Removing a school teacher', type: :request do
     end
   end
 
+  it "sets archived_at on the teacher's class teacher records" do
+    school_class = create(:school_class, school:, teacher_ids: [teacher.id])
+
+    freeze_time do
+      delete("/api/schools/#{school.id}/teachers/#{teacher.id}", headers:)
+      class_teacher = ClassTeacher.unscoped.find_by(school_class:, teacher_id: teacher.id)
+      expect(class_teacher.archived_at).to eq(Time.zone.now)
+    end
+  end
+
+  it 'responds 422 Unprocessable Content when removal fails' do
+    allow(SchoolTeacher::Remove).to receive(:call).and_return(OperationResponse.new.tap { |r| r[:error] = 'Error removing school teacher' })
+
+    delete("/api/schools/#{school.id}/teachers/#{teacher.id}", headers:)
+    expect(response).to have_http_status(:unprocessable_content)
+  end
+
   it 'does not archive teacher roles for other teachers in the school' do
     other_teacher = create(:teacher, school:)
     delete("/api/schools/#{school.id}/teachers/#{teacher.id}", headers:)

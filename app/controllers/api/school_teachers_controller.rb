@@ -28,8 +28,13 @@ module Api
     end
 
     def destroy
-      teacher = @school.roles.teacher.find_by!(user_id: params.expect(:id))
-      teacher.archive!
+      result = SchoolTeacher::Remove.call(school: @school, teacher_id: params.expect(:id))
+
+      if result.success?
+        head :no_content
+      else
+        render json: { error: result[:error] }, status: :unprocessable_content
+      end
     end
 
     private

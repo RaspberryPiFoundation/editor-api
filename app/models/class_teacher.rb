@@ -12,6 +12,8 @@ class ClassTeacher < ApplicationRecord
 
   validate :teacher_has_the_school_teacher_role_for_the_school
 
+  default_scope { where(archived_at: nil) }
+
   has_paper_trail(
     meta: {
       meta_school_id: ->(cm) { cm.school_class&.school_id }
@@ -26,6 +28,10 @@ class ClassTeacher < ApplicationRecord
 
   def user_id
     teacher_id
+  end
+
+  def archive!
+    update!(archived_at: Time.zone.now)
   end
 
   private
