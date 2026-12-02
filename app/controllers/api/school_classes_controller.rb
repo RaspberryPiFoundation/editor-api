@@ -42,13 +42,7 @@ module Api
       if school_class_result.success?
         school_class = school_class_result[:school_class]
         @school_class_with_teachers = school_class.with_teachers
-
-        if params.key?(:async)
-          @batch = CreateAndAssignStudentsJob.enqueue_batches(school_class:, students: school_students_params, current_user:)
-        else
-          school_students = create_school_students(school_students_params, school_class)
-          assign_students_to_class(school_class, school_students)
-        end
+        @batch = CreateAndAssignStudentsJob.enqueue_batches(school_class:, students: school_students_params, current_user:)
         render :import, formats: [:json], status: :created
       else
         render json: { error: school_class_result[:error] }, status: :unprocessable_content
@@ -141,23 +135,6 @@ module Api
       end
     end
 
-    def create_school_students(school_students_params, school_class)
-      school_students_result = SchoolStudent::CreateBatchSSO.call(
-        school: @school,
-        school_students_params: school_students_params,
-        current_user:
-      )
-
-      school_students_result[:school_students].tap { track_created_school_students(school_students_result[:school_students], class_id: school_class.id) }
-    end
-
-    def assign_students_to_class(school_class, school_students)
-      students = school_students.pluck(:student)
-      class_members_result = ClassMember::Create.call(school_class:, students:, teachers: [])
-
-      track_imported_class_students_added(school_class, class_members_result[:class_members])
-    end
-
     def load_and_authorize_school
       @school = if params.expect(:school_id).match?(/\d\d-\d\d-\d\d/)
                   School.find_by(code: params[:school_id])
@@ -202,33 +179,6 @@ module Api
 
     def school_owner?
       current_user.school_owner?(@school)
-    end
-
-    def track_created_school_students(school_students, class_id: nil)
-      Array(school_students).each do |school_student|
-        next unless school_student[:success] && school_student[:created]
-
-        track_event(
-          'Student - Created',
-          school_id: @school.id,
-          class_id:,
-          student_id: school_student[:student].id
-        )
-      end
-    end
-
-    def track_imported_class_students_added(school_class, class_members)
-      Array(class_members).grep(ClassStudent).each do |class_student|
-        student_id = class_student.student_id || class_student.student&.id
-        next if student_id.blank?
-
-        track_event(
-          'Class - Student added',
-          school_id: @school.id,
-          class_id: school_class.id,
-          student_id:
-        )
-      end
     end
   end
 end
