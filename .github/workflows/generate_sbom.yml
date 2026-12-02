@@ -1,0 +1,19 @@
+name: Generate SBOM
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  generate-sbom:
+    uses: RaspberryPiFoundation/github-tooling/.github/workflows/template-generate-sbom.yml@main
+    with:
+      project-name: Editor API
+      project-type: ruby
+    secrets:
+      DEPENDENCY_TRACK_API_KEY: ${{ secrets.DEPENDENCY_TRACK_API_KEY }}
+      DEPENDENCY_TRACK_CF_ACCESS_CLIENT_ID: ${{ secrets.DEPENDENCY_TRACK_CF_ACCESS_CLIENT_ID }}
+      DEPENDENCY_TRACK_CF_ACCESS_CLIENT_SECRET: ${{ secrets.DEPENDENCY_TRACK_CF_ACCESS_CLIENT_SECRET }}
