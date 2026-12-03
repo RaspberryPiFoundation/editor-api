@@ -1,21 +1,31 @@
 # frozen_string_literal: true
 
 namespace :safeguarding_flags do
-  desc 'Print the profile-cli commands to remove safeguarding flags for roles archived in the previous calendar week'
-  task :removals_for_previous_week, %i[weeks_ago] => :environment do |_task, args|
-    number_of_weeks = args[:weeks_ago]&.to_i || 1
-    start_week = Time.zone.now.beginning_of_week(:monday) - (number_of_weeks * 1.week)
-    start_of_this_week = Time.zone.now.beginning_of_week(:monday)
+  desc <<~DESC
+    Print the profile-cli commands to remove safeguarding flags for roles archived between the provided dates.
+
+    rake safeguarding_flags:removals_for_previous_week[START_DATE,END_DATE]
+
+    START_DATE - optional date, defaults to the Monday of the previous calendar week
+    END_DATE   - optional date, defaults to START_DATE + 1 week
+  DESC
+
+  task :print_removals, %i[start_date end_date] => :environment do |_task, args|
+    default_start_date = Time.zone.now.beginning_of_week(:monday) - 1.week
+    default_end_date = default_start_date + 1.week
+
+    start_date = args[:start_date] ? Date.parse(args[:start_date]) : default_start_date
+    end_date = args[:end_date] ? Date.parse(args[:end_date]) : default_end_date
 
     roles = Role.unscope(where: :archived_at)
                 .where(role: %i[teacher owner])
-                .where(archived_at: start_week...(start_of_this_week))
+                .where(archived_at: start_date...end_date)
                 .order(:archived_at)
 
     emails_by_user_id = UserInfoApiClient.fetch_by_ids(roles.map(&:user_id).uniq)
                                          .to_h { |user| [user[:id], user[:email]] }
 
-    puts "Found #{roles.count} roles archived in the previous week (#{start_week.to_date} to #{start_of_this_week.to_date})"
+    puts "Found #{roles.count} roles archived between (#{start_date.to_date} and #{end_date.to_date})"
 
     roles.each do |role|
       email = emails_by_user_id[role.user_id]
