@@ -44,7 +44,7 @@ gem 'puma', '~> 8.1'
 gem 'rack_content_type_default', '~> 1.1'
 gem 'rack-cors'
 gem 'rails', '~> 8.1.4.1'
-gem 'rails_semantic_logger', '~> 5.2'
+gem 'rails_semantic_logger', '~> 5.3'
 gem 'ruby-progressbar', '~> 1.13', require: false
 gem 'ruby-vips'
 gem 'rubyzip'
