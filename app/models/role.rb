@@ -37,7 +37,7 @@ class Role < ApplicationRecord
   private
 
   def students_cannot_have_additional_roles
-    other_roles = Role.where(user_id:)
+    other_roles = Role.where(user_id:).where.not(role:)
 
     if other_roles.student.any?
       errors.add(:base, "Cannot create #{role} role as this user already has the student role for this school")

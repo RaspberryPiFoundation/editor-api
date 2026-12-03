@@ -39,6 +39,15 @@ RSpec.describe Role do
       expect(duplicate_role).not_to be_valid
     end
 
+    it 'only fails the uniqueness validation when a student role is duplicated' do
+      student_role = create(:student_role)
+      duplicate_role = build(:student_role, school: student_role.school, user_id: student_role.user_id)
+
+      duplicate_role.valid?
+
+      expect(duplicate_role.errors.map(&:type)).to eq([:taken])
+    end
+
     it 'enables auditing' do
       role.save
       expect(role.versions.length).to(eq(1))
