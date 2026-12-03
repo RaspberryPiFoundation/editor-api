@@ -16,9 +16,7 @@ module SchoolTeacher
           role = school.roles.teacher.find_by!(user_id: teacher_id)
           role.archive!
 
-          ClassTeacher.joins(:school_class)
-                      .where(teacher_id:, school_classes: { school_id: school.id })
-                      .find_each(&:archive!)
+          school.class_teachers.where(teacher_id:).find_each(&:archive!)
         end
       end
     end
