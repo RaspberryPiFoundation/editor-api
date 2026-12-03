@@ -88,4 +88,4 @@ group :test do
   gem 'webmock'
 end
 
-gem 'openai', '~> 0.124.0'
+gem 'openai', '~> 1.0.0'
