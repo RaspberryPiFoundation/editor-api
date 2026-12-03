@@ -13,6 +13,8 @@ namespace :safeguarding_flags do
     emails_by_user_id = UserInfoApiClient.fetch_by_ids(roles.map(&:user_id).uniq)
                                          .to_h { |user| [user[:id], user[:email]] }
 
+    puts "Found #{roles.count} roles archived in the previous week (#{start_of_previous_week.to_date} to #{(start_of_previous_week + 1.week).to_date})"
+
     roles.each do |role|
       email = emails_by_user_id[role.user_id]
       puts "No email found for user_id #{role.user_id}" if email.blank?

@@ -11,7 +11,7 @@ RSpec.describe 'safeguarding_flags', type: :task do
     let(:teacher_id) { SecureRandom.uuid }
 
     it 'prints a command for every owner and teacher archived during the previous week' do
-      create(:owner_role, user_id: owner_id, archived_at: start_of_this_week - 7.days)
+      create(:owner_role, user_id: owner_id, archived_at: start_of_this_week - 1.week)
       create(:teacher_role, user_id: teacher_id, archived_at: (start_of_this_week - 1.day).end_of_day)
       stub_user_info_api_fetch_by_ids(
         user_ids: [owner_id, teacher_id],
@@ -22,6 +22,7 @@ RSpec.describe 'safeguarding_flags', type: :task do
       )
 
       expect { task.invoke }.to output(
+        "Found 2 roles archived in the previous week (#{(start_of_this_week - 1.week).to_date} to #{start_of_this_week.to_date})\n" \
         "node profile-cli remove-safeguarding-flag owner@example.com school:owner\n" \
         "node profile-cli remove-safeguarding-flag teacher@example.com school:teacher\n"
       ).to_stdout
@@ -30,7 +31,9 @@ RSpec.describe 'safeguarding_flags', type: :task do
     it 'excludes roles archived before the previous week' do
       create(:owner_role, user_id: owner_id, archived_at: start_of_this_week - 8.days)
 
-      expect { task.invoke }.not_to output.to_stdout
+      expect { task.invoke }.to output(
+        "Found 0 roles archived in the previous week (#{(start_of_this_week - 1.week).to_date} to #{start_of_this_week.to_date})\n"
+      ).to_stdout
     end
   end
 end
