@@ -15,9 +15,10 @@ namespace :safeguarding_flags do
 
     roles.each do |role|
       email = emails_by_user_id[role.user_id]
-      next if email.blank?
+      puts "No email found for user_id #{role.user_id}" if email.blank?
 
-      puts "node profile-cli remove-safeguarding-flag #{email} #{ProfileApiClient::SAFEGUARDING_FLAGS[role.role.to_sym]}"
+      flag_name = ProfileApiClient::SAFEGUARDING_FLAGS.fetch(role.role.to_sym)
+      puts "node profile-cli remove-safeguarding-flag #{email} #{flag_name}"
     end
   end
 end

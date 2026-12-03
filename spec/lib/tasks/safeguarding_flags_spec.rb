@@ -12,7 +12,7 @@ RSpec.describe 'safeguarding_flags', type: :task do
 
     it 'prints a command for every owner and teacher archived during the previous week' do
       create(:owner_role, user_id: owner_id, archived_at: start_of_this_week - 7.days)
-      create(:teacher_role, user_id: teacher_id, archived_at: start_of_this_week - 1.day)
+      create(:teacher_role, user_id: teacher_id, archived_at: (start_of_this_week - 1.day).end_of_day)
       stub_user_info_api_fetch_by_ids(
         user_ids: [owner_id, teacher_id],
         users: [
