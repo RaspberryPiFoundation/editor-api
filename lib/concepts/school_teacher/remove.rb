@@ -7,12 +7,6 @@ module SchoolTeacher
         response = OperationResponse.new
         remove_teacher(school, teacher_id)
         response
-      rescue ActiveRecord::RecordNotFound
-        raise
-      rescue StandardError => e
-        Sentry.capture_exception(e)
-        response[:error] = "Error removing school teacher: #{e}"
-        response
       end
 
       private

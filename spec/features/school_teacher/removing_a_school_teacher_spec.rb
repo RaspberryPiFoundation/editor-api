@@ -37,11 +37,27 @@ RSpec.describe 'Removing a school teacher', type: :request do
     end
   end
 
-  it 'responds 422 Unprocessable Content when removal fails' do
-    allow(SchoolTeacher::Remove).to receive(:call).and_return(OperationResponse.new.tap { |r| r[:error] = 'Error removing school teacher' })
+  context 'when archiving a class teacher record fails' do
+    before do
+      create(:school_class, school:, teacher_ids: [teacher.id])
+      allow(Sentry).to receive(:capture_exception)
+      allow_any_instance_of(ClassTeacher).to receive(:archive!).and_raise(ActiveRecord::RecordInvalid) # rubocop:disable RSpec/AnyInstance
+    end
 
-    delete("/api/schools/#{school.id}/teachers/#{teacher.id}", headers:)
-    expect(response).to have_http_status(:unprocessable_content)
+    it 'responds 500 Internal Server Error' do
+      delete("/api/schools/#{school.id}/teachers/#{teacher.id}", headers:)
+      expect(response).to have_http_status(:internal_server_error)
+    end
+
+    it 'sends the exception to Sentry' do
+      delete("/api/schools/#{school.id}/teachers/#{teacher.id}", headers:)
+      expect(Sentry).to have_received(:capture_exception).with(kind_of(ActiveRecord::RecordInvalid))
+    end
+
+    it 'does not archive the teacher role' do
+      delete("/api/schools/#{school.id}/teachers/#{teacher.id}", headers:)
+      expect(teacher_role.archived_at).to be_nil
+    end
   end
 
   it 'does not archive teacher roles for other teachers in the school' do

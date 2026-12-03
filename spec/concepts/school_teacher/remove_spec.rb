@@ -72,22 +72,15 @@ RSpec.describe SchoolTeacher::Remove, type: :unit do
 
   context 'when archiving a class teacher record fails' do
     before do
-      allow(Sentry).to receive(:capture_exception)
       allow_any_instance_of(ClassTeacher).to receive(:archive!).and_raise(ActiveRecord::RecordInvalid) # rubocop:disable RSpec/AnyInstance
     end
 
-    it 'returns a failed operation response' do
-      response = described_class.call(school:, teacher_id:)
-      expect(response.failure?).to be(true)
-    end
-
-    it 'sends the exception to Sentry' do
-      described_class.call(school:, teacher_id:)
-      expect(Sentry).to have_received(:capture_exception).with(kind_of(StandardError))
+    it 'raises the error' do
+      expect { described_class.call(school:, teacher_id:) }.to raise_error(ActiveRecord::RecordInvalid)
     end
 
     it 'does not archive the teacher role' do
-      described_class.call(school:, teacher_id:)
+      expect { described_class.call(school:, teacher_id:) }.to raise_error(ActiveRecord::RecordInvalid)
       expect(teacher_role.archived_at).to be_nil
     end
   end
