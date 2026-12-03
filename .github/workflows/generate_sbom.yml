@@ -9,7 +9,7 @@ permissions:
 
 jobs:
   generate-sbom:
-    uses: RaspberryPiFoundation/github-tooling/.github/workflows/template-generate-sbom.yml@main
+    uses: RaspberryPiFoundation/github-tooling/.github/workflows/template-generate-sbom.yml@71b7e8ce4e4590f4b8f3bb8a0516a910e5371850
     with:
       project-name: Editor API
       project-type: ruby
