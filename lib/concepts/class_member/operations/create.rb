@@ -17,7 +17,8 @@ module ClassMember
 
       def create_class_teachers(school_class:, teachers:, response:)
         teachers.each do |teacher|
-          class_teacher = school_class.teachers.build({ teacher_id: teacher.id })
+          class_teacher = archived_class_teacher(school_class, teacher) || school_class.teachers.build({ teacher_id: teacher.id })
+          class_teacher.archived_at = nil
           class_teacher.teacher = teacher
           class_teacher.save!
           response[:class_members] << class_teacher
@@ -25,6 +26,10 @@ module ClassMember
           handle_class_teacher_error(e, class_teacher, teacher, response)
           response
         end
+      end
+
+      def archived_class_teacher(school_class, teacher)
+        ClassTeacher.unscoped.where.not(archived_at: nil).find_by(school_class_id: school_class.id, teacher_id: teacher.id)
       end
 
       def create_class_students(school_class:, students:, response:)
