@@ -10,15 +10,15 @@ namespace :remove_teacher do
       next
     end
 
-    role = Role.find_by(roles: { user_id: teacher[:id], role: 'teacher' })
+    role = Role.teacher.find_by(user_id: teacher[:id])
 
     unless role
       Rails.logger.error("No teacher role found for user with email '#{args[:teacher_email]}'. Is this the right user?")
       next
     end
 
-    Rails.logger.info("Deleting '#{role[:role]}' role for user '#{args[:teacher_email]}' in school '#{role.school.name}'")
-    role.destroy!
+    Rails.logger.info("Removing teacher '#{args[:teacher_email]}' from school '#{role.school.name}'")
+    SchoolTeacher::Remove.call(school: role.school, teacher_id: teacher[:id])
 
     Rails.logger.info "Removed teacher role for #{args[:teacher_email]} successfully."
     Rails.logger.warn '⚠️ You must now manually remove the teacher safeguarding flag for the teacher.'

@@ -54,6 +54,20 @@ RSpec.describe SchoolClass, :versioning do
       expect(school_class_without_teacher).not_to be_valid
     end
 
+    it 'requires teacher_ids when importing' do
+      school_class_without_teacher = build(:school_class, teacher_ids: [], school:)
+      expect(school_class_without_teacher).not_to be_valid(:import)
+    end
+
+    it 'allows an existing class to be updated after all its teachers are archived' do
+      school_class.save!
+      school_class.teachers.each(&:archive!)
+      school_class.reload
+
+      school_class.name = 'Renamed class'
+      expect(school_class).to be_valid
+    end
+
     it 'requires UUID teacher_ids' do
       school_class_with_invalid_teacher = build(:school_class, teacher_ids: ['invalid'], school:)
       expect(school_class_with_invalid_teacher).not_to be_valid
@@ -380,6 +394,19 @@ RSpec.describe SchoolClass, :versioning do
       create(:lesson, school_class:, user_id: teacher.id, submitted_projects_count: 3)
 
       expect(school_class.submitted_projects_count).to eq(8)
+    end
+  end
+
+  describe '#destroy' do
+    it 'can be destroyed when it has an archived class teacher' do
+      other_teacher = create(:teacher, school:)
+      school_class = create(:school_class, teacher_ids: [teacher.id, other_teacher.id], school:)
+      ClassTeacher.find_by(school_class:, teacher_id: other_teacher.id).archive!
+
+      # Reload so the teachers association isn't cached from the factory
+      described_class.find(school_class.id).destroy!
+
+      expect(ClassTeacher.unscoped.where(school_class_id: school_class.id)).to be_empty
     end
   end
 

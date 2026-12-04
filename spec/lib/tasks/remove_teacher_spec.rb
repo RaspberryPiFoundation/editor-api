@@ -53,12 +53,23 @@ RSpec.describe 'remove_teacher', type: :task do
       expect(Role.find_by(user_id: student_id)).not_to be_nil
     end
 
-    it 'removes the role if it exists' do
+    it 'archives the teacher role if it exists' do
       # Act
       task.invoke('teacher@example.com')
 
       # Assert
-      expect(Role.find_by(user_id: teacher_id)).to be_nil
+      expect(Role.unscoped.find_by(user_id: teacher_id).archived_at).to be_present
+    end
+
+    it "archives the teacher's class teacher records" do
+      # Arrange
+      school_class = create(:school_class, school:, teacher_ids: [teacher_id])
+
+      # Act
+      task.invoke('teacher@example.com')
+
+      # Assert
+      expect(ClassTeacher.unscoped.find_by(school_class:, teacher_id:).archived_at).to be_present
     end
   end
 end

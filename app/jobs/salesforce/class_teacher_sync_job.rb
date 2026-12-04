@@ -9,11 +9,12 @@ module Salesforce
       classroom__r__classroomuuid__c: :school_class_id,
       contact_teacher__r__pi_accounts_unique_id__c: :teacher_id,
       createdat__c: :created_at,
-      updatedat__c: :updated_at
+      updatedat__c: :updated_at,
+      offboardedat__c: :archived_at
     }.freeze
 
     def perform(class_teacher_id:)
-      class_teacher = ::ClassTeacher.find(class_teacher_id)
+      class_teacher = ::ClassTeacher.unscoped.find(class_teacher_id)
 
       ensure_parent_synced!(Salesforce::SchoolClass, :classroomuuid__c, class_teacher.school_class_id, 'Classroom__c')
       ensure_parent_synced!(Salesforce::Contact, :pi_accounts_unique_id__c, class_teacher.teacher_id, 'Contact')

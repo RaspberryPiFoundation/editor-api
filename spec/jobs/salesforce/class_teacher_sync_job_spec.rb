@@ -33,6 +33,16 @@ RSpec.describe Salesforce::ClassTeacherSyncJob, :requires_salesforce_db do
     end
   end
 
+  context 'when the class teacher has been archived' do
+    before { class_teacher.archive! }
+
+    it 'syncs archived_at to offboardedat__c' do
+      perform_job
+      sf_class_teacher = Salesforce::ClassTeacher.find_by(contactclassroomaffiliationuuid__c: class_teacher.id)
+      expect(sf_class_teacher.offboardedat__c).to be_within(1.second).of(class_teacher.archived_at)
+    end
+  end
+
   context 'when the Salesforce class teacher fails to save' do
     let(:sf_class_teacher) { instance_double(Salesforce::ClassTeacher) }
 

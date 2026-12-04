@@ -173,6 +173,23 @@ RSpec.describe ClassMember::Create, type: :unit do
       end
     end
 
+    context 'when the teacher was previously archived from the class' do
+      let(:archived_class_teacher) { ClassTeacher.find_by(school_class:, teacher_id: teacher.id).tap(&:archive!) }
+
+      it 'restores the archived class teacher instead of creating a new one' do
+        archived_class_teacher
+        response = described_class.call(school_class:, teachers: [teacher])
+        expect(response[:class_members]).to contain_exactly(have_attributes(id: archived_class_teacher.id, archived_at: nil))
+      end
+
+      it 'does not restore the class teacher if they no longer have the teacher role' do
+        archived_class_teacher
+        Role.teacher.find_by(user_id: teacher.id, school:).archive!
+        response = described_class.call(school_class:, teachers: [teacher])
+        expect(response[:errors][teacher.id]).to include("does not have the 'school-teacher' role")
+      end
+    end
+
     context 'when duplicate validation errors occur' do
       it 'does not send the exception to Sentry' do
         duplicate_student = students.first

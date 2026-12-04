@@ -12,20 +12,25 @@ class ClassTeacher < ApplicationRecord
 
   validate :teacher_has_the_school_teacher_role_for_the_school
 
+  default_scope { where(archived_at: nil) }
+
   has_paper_trail(
     meta: {
       meta_school_id: ->(cm) { cm.school_class&.school_id }
     }
   )
 
-  # Re-sync the parent SchoolClass on add/remove so its synced teacher/member counts
-  # stay current. Only :create syncs the ClassTeacher itself — a destroyed record has
-  # nothing to publish.
+  # Re-sync the parent SchoolClass when a teacher is added or removed. The ClassTeacher itself
+  # syncs on :create and :update (archiving/restoring sets archived_at); a destroyed record has nothing to publish.
   after_commit :enqueue_school_class_sync, on: %i[create destroy], if: -> { FeatureFlags.salesforce_sync? }
-  after_commit :enqueue_class_teacher_sync, on: :create, if: -> { FeatureFlags.salesforce_sync? }
+  after_commit :enqueue_class_teacher_sync, on: %i[create update], if: -> { FeatureFlags.salesforce_sync? }
 
   def user_id
     teacher_id
+  end
+
+  def archive!
+    update!(archived_at: Time.zone.now)
   end
 
   private
@@ -39,7 +44,7 @@ class ClassTeacher < ApplicationRecord
   end
 
   def teacher_has_the_school_teacher_role_for_the_school
-    return unless teacher_id_changed? && errors.blank? && teacher.present?
+    return unless (teacher_id_changed? || archived_at_changed?(to: nil)) && errors.blank? && teacher.present?
 
     return if teacher.school_teacher?(school)
 

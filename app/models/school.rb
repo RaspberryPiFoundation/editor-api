@@ -4,6 +4,7 @@ class School < ApplicationRecord
   self.ignored_columns += [:creator_id]
 
   has_many :classes, class_name: :SchoolClass, inverse_of: :school, dependent: :destroy
+  has_many :class_teachers, through: :classes, source: :teachers
   has_many :lessons, dependent: :nullify
   has_many :projects, dependent: :nullify
   has_many :roles, dependent: :nullify
