@@ -19,7 +19,7 @@ class Lesson < ApplicationRecord
   validates :visibility, presence: true, inclusion: { in: %w[private teachers students public] }
 
   validate :user_has_the_school_owner_or_school_teacher_role_for_the_school
-  validate :user_is_the_school_teacher_for_the_school_class
+  validate :user_is_the_school_teacher_for_the_school_class, if: :user_or_school_class_changed?
 
   after_commit :do_salesforce_sync, on: %i[create update],
                                     if: -> { FeatureFlags.salesforce_sync? && school_class_id.present? }
@@ -71,6 +71,10 @@ class Lesson < ApplicationRecord
 
     msg = "'#{user_id}' does not have the 'school-owner' or 'school-teacher' role for organisation '#{school.id}'"
     errors.add(:user, msg)
+  end
+
+  def user_or_school_class_changed?
+    user_id_changed? || school_class_id_changed?
   end
 
   def user_is_the_school_teacher_for_the_school_class

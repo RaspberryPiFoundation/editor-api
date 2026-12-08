@@ -101,6 +101,17 @@ RSpec.describe Lesson do
         lesson.user_id = owner.id
         expect(lesson).not_to be_valid
       end
+
+      it 'can still be updated after its user is removed from the school' do
+        SchoolTeacher::Remove.call(school:, teacher_id: teacher.id)
+        lesson.reload.name = 'Renamed lesson'
+        expect(lesson).to be_valid
+      end
+
+      it 'can recalculate its submitted projects count after its user is removed from the school' do
+        SchoolTeacher::Remove.call(school:, teacher_id: teacher.id)
+        expect { lesson.reload.recalculate_submitted_projects_count! }.not_to raise_error
+      end
     end
 
     it 'requires a name' do
