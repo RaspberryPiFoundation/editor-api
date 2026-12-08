@@ -60,9 +60,11 @@ class Ability
     can :create, Project, user_id: user.id, school_id: nil
     can :create, Component, project: { user_id: user.id, school_id: nil }
 
-    # Any authenticated user can manage their own projects.
-    can %i[read update destroy], Project, user_id: user.id
-    can %i[read update destroy], Component, project: { user_id: user.id }
+    # Any authenticated user can manage their own projects, unless the project belongs to a
+    # school they no longer have a role in (e.g. a teacher who has been removed from the school).
+    own_project_school_ids = [nil, *user.schools.pluck(:id)]
+    can %i[read update destroy], Project, user_id: user.id, school_id: own_project_school_ids
+    can %i[read update destroy], Component, project: { user_id: user.id, school_id: own_project_school_ids }
   end
 
   def define_school_owner_abilities(school:)
