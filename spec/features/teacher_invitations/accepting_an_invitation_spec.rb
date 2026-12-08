@@ -234,6 +234,30 @@ RSpec.describe 'Accepting an invitations', type: :request do
         end
       end
 
+      context 'when the invitation was accepted and the teacher has since been removed from the school' do
+        let!(:role) { Role.teacher.create!(user_id: user.id, school:) }
+
+        before do
+          invitation.update!(accepted_at: 1.week.ago)
+          role.archive!
+        end
+
+        it 'responds 403 Forbidden' do
+          put("/api/teacher_invitations/#{token}/accept", headers:)
+          expect(response).to have_http_status(:forbidden)
+        end
+
+        it 'does not restore the teacher role' do
+          put("/api/teacher_invitations/#{token}/accept", headers:)
+          expect(role.reload.archived_at).to be_present
+        end
+
+        it 'does not create a safeguarding flag for the user' do
+          put("/api/teacher_invitations/#{token}/accept", headers:)
+          expect(ProfileApiClient).not_to have_received(:create_safeguarding_flag)
+        end
+      end
+
       context 'when user already has teacher role for the same school' do
         let(:role) { Role.teacher.create!(user_id: user.id, school:) }
 
