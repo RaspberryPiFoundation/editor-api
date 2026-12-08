@@ -18,7 +18,12 @@ namespace :remove_teacher do
     end
 
     Rails.logger.info("Removing teacher '#{args[:teacher_email]}' from school '#{role.school.name}'")
-    SchoolTeacher::Remove.call(school: role.school, teacher_id: teacher[:id])
+    result = SchoolTeacher::Remove.call(school: role.school, teacher_id: teacher[:id])
+
+    unless result.success?
+      Rails.logger.error("Could not remove teacher '#{args[:teacher_email]}': #{result[:error]}")
+      next
+    end
 
     Rails.logger.info "Removed teacher role for #{args[:teacher_email]} successfully."
     Rails.logger.warn '⚠️ You must now manually remove the teacher safeguarding flag for the teacher.'

@@ -5,6 +5,12 @@ module SchoolTeacher
     class << self
       def call(school:, teacher_id:)
         response = OperationResponse.new
+
+        if school.roles.owner.exists?(user_id: teacher_id)
+          response[:error] = 'A school owner cannot be removed as a teacher'
+          return response
+        end
+
         remove_teacher(school, teacher_id)
         response
       end
