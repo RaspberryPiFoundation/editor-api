@@ -6,7 +6,7 @@ RSpec.describe 'Admin::SchoolImportResults' do
   let(:admin_user) { create(:admin_user) }
 
   before do
-    sign_in_as(admin_user)
+    sign_in(admin_user)
 
     # Stub UserInfoApiClient to avoid external API calls
     stub_user_info_api_fetch_by_ids(
@@ -176,19 +176,12 @@ RSpec.describe 'Admin::SchoolImportResults' do
     let(:non_admin_user) { create(:user, roles: nil) }
 
     before do
-      sign_in_as(non_admin_user)
+      sign_in(non_admin_user)
     end
 
     it 'redirects non-admin users' do
       get admin_school_import_results_path
       expect(response).to redirect_to('/')
     end
-  end
-
-  private
-
-  def sign_in_as(user)
-    allow(User).to receive(:from_omniauth).and_return(user)
-    get '/auth/callback'
   end
 end

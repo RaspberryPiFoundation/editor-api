@@ -30,10 +30,6 @@ gem 'importmap-rails'
 gem 'jbuilder'
 gem 'json', '~> 3.1.0'
 gem 'kaminari'
-gem 'omniauth-rails_csrf_protection', '~> 2.0.1'
-gem 'omniauth-rpi',
-    github: 'RaspberryPiFoundation/omniauth-rpi',
-    tag: 'v1.4.1'
 gem 'open-uri'
 gem 'paper_trail'
 gem 'pg', '~> 1.7'
@@ -45,6 +41,9 @@ gem 'rack_content_type_default', '~> 1.1'
 gem 'rack-cors'
 gem 'rails', '~> 8.1.4.1'
 gem 'rails_semantic_logger', '~> 5.3'
+gem 'rpi_auth',
+    github: 'RaspberryPiFoundation/rpi-auth',
+    tag: 'v4.5.0'
 gem 'ruby-progressbar', '~> 1.13', require: false
 gem 'ruby-vips'
 gem 'rubyzip'
