@@ -127,8 +127,4 @@ Rails.application.routes.draw do
   resource :github_webhooks, only: :create, defaults: { formats: :json }
 
   root to: 'auth#index'
-
-  post '/auth/rpi', as: 'login'
-  get '/auth/callback', to: 'auth#callback', as: 'callback'
-  get '/logout', to: 'auth#destroy', as: 'logout'
 end

@@ -6,7 +6,7 @@ RSpec.describe 'Schools', type: :request do
   let(:admin_user) { create(:admin_user) }
 
   before do
-    sign_in_as(admin_user)
+    sign_in(admin_user)
   end
 
   describe 'GET #index' do
@@ -218,12 +218,5 @@ RSpec.describe 'Schools', type: :request do
       patch archive_admin_school_path(school)
       expect(response).to redirect_to(admin_school_path(school))
     end
-  end
-
-  private
-
-  def sign_in_as(user)
-    allow(User).to receive(:from_omniauth).and_return(user)
-    get '/auth/callback'
   end
 end
