@@ -2,7 +2,7 @@
 
 require 'rails_helper'
 
-RSpec.describe 'Importing a school class', type: :request do
+RSpec.describe 'Importing a school class', :inline_jobs, type: :request do
   before do
     authenticated_in_hydra_as(teacher)
     stub_user_info_api_for(teacher)
@@ -138,7 +138,6 @@ RSpec.describe 'Importing a school class', type: :request do
         import_origin: 'google_classroom',
         import_id: 'classroom_123'
       )
-
       school_class = SchoolClass.find_by(import_id: 'classroom_123')
       students = school_class.students
       expect(school_class.students.count).to eq(2)
