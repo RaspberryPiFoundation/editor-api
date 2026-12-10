@@ -729,4 +729,27 @@ RSpec.describe Ability do
       it { is_expected.not_to be_able_to(:exchange_code, :google_auth) }
     end
   end
+
+  describe 'Projects of a teacher removed from their school' do
+    subject(:ability) { described_class.new(teacher) }
+
+    let(:school) { create(:school) }
+    let(:teacher) { create(:teacher, school:) }
+    let(:school_class) { create(:school_class, school:, teacher_ids: [teacher.id]) }
+    let(:lesson) { create(:lesson, school:, school_class:, user_id: teacher.id) }
+    let!(:starter_project) { lesson.project.tap { |project| project.update!(school:) } }
+    let!(:personal_project) { create(:project, user_id: teacher.id) }
+
+    before { SchoolTeacher::Remove.call(school:, teacher_id: teacher.id) }
+
+    it { is_expected.not_to be_able_to(:read, starter_project) }
+    it { is_expected.not_to be_able_to(:update, starter_project) }
+    it { is_expected.not_to be_able_to(:destroy, starter_project) }
+    it { is_expected.not_to be_able_to(:show, build(:component, project: starter_project)) }
+    it { is_expected.to be_able_to(:read, personal_project) }
+
+    it 'does not list the school project as accessible' do
+      expect(Project.accessible_by(ability)).to contain_exactly(personal_project)
+    end
+  end
 end

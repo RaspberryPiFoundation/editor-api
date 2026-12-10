@@ -21,7 +21,7 @@ RSpec.describe 'Creating a Scratch project (remixing)', type: :request do
       extensions: ['pen']
     }
   end
-  let(:lesson) { create(:lesson, school:, user_id: teacher.id) }
+  let(:lesson) { create(:lesson, school:, school_class:, user_id: teacher.id) }
   let(:school_class) { create(:school_class, school:, teacher_ids: [teacher.id]) }
   let(:original_project) do
     create(

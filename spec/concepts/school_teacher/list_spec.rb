@@ -35,6 +35,16 @@ RSpec.describe SchoolTeacher::List, type: :unit do
     end
   end
 
+  context 'when passing an empty list of teacher_ids' do
+    let(:response) { described_class.call(school:, teacher_ids: []) }
+
+    before { teachers }
+
+    it 'returns no teachers rather than every teacher in the school' do
+      expect(response[:school_teachers]).to eq([])
+    end
+  end
+
   context 'when an error occurs' do
     let(:response) { described_class.call(school:, teacher_ids:) }
 

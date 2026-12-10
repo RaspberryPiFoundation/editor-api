@@ -15,6 +15,9 @@ module Api
 
     def accept
       role = teacher_role
+      return render json: { error: 'Invitation has already been used' }, status: :forbidden if @invitation.accepted_at.present? && role.archived_at.present?
+
+      role.archived_at = nil
       return render json: { error: role.errors }, status: :unprocessable_content unless role.valid?
 
       Role.transaction do
@@ -30,7 +33,7 @@ module Api
     private
 
     def teacher_role
-      Role.unscoped.teacher.find_or_initialize_by(user_id: current_user.id, school: @invitation.school).tap { |role| role.archived_at = nil }
+      Role.unscoped.teacher.find_or_initialize_by(user_id: current_user.id, school: @invitation.school)
     end
 
     def load_invitation

@@ -71,6 +71,18 @@ RSpec.describe 'Removing a school teacher', type: :request do
     expect(Role.owner.find_by(user_id: owner.id, school:)).to be_present
   end
 
+  it 'responds 422 Unprocessable Content when removing a school owner' do
+    create(:teacher_role, user_id: owner.id, school:)
+    delete("/api/schools/#{school.id}/teachers/#{owner.id}", headers:)
+    expect(response).to have_http_status(:unprocessable_content)
+  end
+
+  it 'does not archive the teacher role of a school owner' do
+    create(:teacher_role, user_id: owner.id, school:)
+    delete("/api/schools/#{school.id}/teachers/#{owner.id}", headers:)
+    expect(Role.teacher.find_by(user_id: owner.id, school:)).to be_present
+  end
+
   it 'responds 404 Not Found when the user is not a teacher at the school' do
     delete("/api/schools/#{school.id}/teachers/#{SecureRandom.uuid}", headers:)
     expect(response).to have_http_status(:not_found)

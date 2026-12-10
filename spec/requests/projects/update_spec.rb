@@ -281,7 +281,9 @@ RSpec.describe 'Project update requests' do
   end
 
   context 'when authed user is a teacher' do
-    let(:project) { create(:project, :with_instructions, school:, locale: nil, user_id: teacher.id) }
+    let(:school_class) { create(:school_class, school:, teacher_ids: [teacher.id]) }
+    let(:lesson) { create(:lesson, school:, school_class:, user_id: teacher.id) }
+    let(:project) { create(:project, :with_instructions, school:, lesson:, locale: nil, user_id: teacher.id) }
     let(:params) { { project: { components: [], instructions: 'updated instructions' } } }
     let(:school) { create(:school) }
     let(:teacher) { create(:teacher, school:) }

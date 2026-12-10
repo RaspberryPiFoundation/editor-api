@@ -62,6 +62,25 @@ RSpec.describe SchoolTeacher::Remove, type: :unit do
     expect(school_class.reload.teachers.map(&:teacher_id)).to eq([other_teacher.id])
   end
 
+  context 'when the teacher is also a school owner' do
+    before { create(:owner_role, user_id: teacher.id, school:) }
+
+    it 'returns an error' do
+      response = described_class.call(school:, teacher_id:)
+      expect(response[:error]).to eq('A school owner cannot be removed as a teacher')
+    end
+
+    it 'does not archive the teacher role' do
+      described_class.call(school:, teacher_id:)
+      expect(teacher_role.archived_at).to be_nil
+    end
+
+    it 'does not archive their class teacher records' do
+      described_class.call(school:, teacher_id:)
+      expect(class_teacher_for(teacher).archived_at).to be_nil
+    end
+  end
+
   context 'when the user is not a teacher at the school' do
     let(:teacher_id) { SecureRandom.uuid }
 
