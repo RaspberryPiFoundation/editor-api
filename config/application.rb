@@ -16,6 +16,7 @@ require 'action_view/railtie'
 # require "action_cable/engine"
 # require "rails/test_unit/railtie"
 require_relative '../lib/corp_middleware'
+require_relative '../engines/editor/lib/editor'
 
 # Require the gems listed in Gemfile, including any gems
 # you've limited to :test, :development, or :production.

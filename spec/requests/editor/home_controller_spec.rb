@@ -1,0 +1,23 @@
+# frozen_string_literal: true
+
+require 'rails_helper'
+
+RSpec.describe Editor::HomeController do
+  describe 'GET /' do
+    around do |example|
+      ClimateControl.modify(EDITOR_HOST_URL: 'https://editor.example.com') { example.run }
+    end
+
+    it 'shows the Code Editor homepage on the editor host' do
+      host! 'editor.example.com'
+      get '/'
+      expect(response.body).to include('<h1>Code Editor</h1>')
+    end
+
+    it 'does not serve the Code Editor homepage on other hosts' do
+      host! 'editor-api.example.com'
+      get '/'
+      expect(response.body).not_to include('<h1>Code Editor</h1>')
+    end
+  end
+end
