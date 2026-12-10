@@ -19,5 +19,11 @@ RSpec.describe Editor::HomeController do
       get '/'
       expect(response.body).not_to include('<h1>Code Editor</h1>')
     end
+
+    it 'does not serve host app routes on the editor host' do
+      host! 'editor.example.com'
+      get '/info/release'
+      expect(response).to have_http_status(:not_found)
+    end
   end
 end

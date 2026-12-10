@@ -26,6 +26,9 @@ repo, where it is a client-side React app that talks to this repo's API.
   own domain. Requests to any other host, such as `editor-api.raspberrypi.org`,
   go to the existing app as before. If `EDITOR_HOST_URL` is not set, the engine
   is not served.
+- The host app's own routes are wrapped in `Editor::NonEditorHostConstraint`,
+  so they 404 on the editor host. Routes added by gems (`rpi_auth`, Active
+  Storage) are still served on both hosts.
 - In production, `EDITOR_HOST_URL` is also added to Rails host authorization.
 - Locally, set `EDITOR_HOST_URL=http://editor.localhost:3009` (see `.env.example`)
   and open <http://editor.localhost:3009>.
