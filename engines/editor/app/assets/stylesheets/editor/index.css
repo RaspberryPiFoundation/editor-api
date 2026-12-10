@@ -1,0 +1,123 @@
+html,
+body {
+  margin: 0;
+}
+
+:host {
+  font-size: 16px;
+}
+
+body {
+  font-family:
+    "Roboto",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    "Oxygen",
+    "Ubuntu",
+    "Cantarell",
+    "Fira Sans",
+    "Droid Sans",
+    "Helvetica Neue",
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+code {
+  font-family:
+    source-code-pro, Menlo, Monaco, Consolas, "Courier New", monospace;
+}
+
+#app {
+  min-block-size: 100vh;
+  min-block-size: 100dvh;
+}
+
+.c-editor {
+  display: flex;
+  flex-direction: column;
+  block-size: 100%;
+  max-block-size: -moz-available;
+  max-block-size: -webkit-stretch;
+  max-block-size: stretch;
+}
+
+.c-editor__wc {
+  container-name: c-editor;
+  container-type: normal;
+  block-size: 100%;
+  inline-size: 100%;
+  min-block-size: -moz-available;
+  min-block-size: -webkit-stretch;
+  min-block-size: stretch;
+  min-inline-size: -moz-available;
+  min-inline-size: -webkit-stretch;
+  min-inline-size: stretch;
+  overflow: auto;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.app--editor.--light {
+  --editor-color-layer-1: var(--rpf-off-white);
+  --editor-color-layer-2: var(--rpf-white);
+  --editor-color-layer-3: var(--rpf-white);
+  --editor-color-outline: var(--rpf-grey-150);
+  --editor-color-theme: var(--rpf-raspberry-800);
+  --editor-color-theme-secondary: var(--rpf-raspberry-900);
+  --editor-color-theme-tertiary: var(--rpf-raspberry-100);
+  --editor-color-text: var(--rpf-text-primary);
+  --editor-color-text-secondary: var(--rpf-text-secondary);
+  --editor-color-action: var(--rpf-navy-800);
+  --editor-color-layer-accent: var(--rpf-off-white-warm);
+}
+
+.app--editor.--dark {
+  --editor-color-layer-1: var(--rpf-grey-850);
+  --editor-color-layer-2: var(--rpf-grey-800);
+  --editor-color-layer-3: var(--rpf-grey-700);
+  --editor-color-outline: var(--rpf-grey-600);
+  --editor-color-theme: var(--rpf-raspberry-400);
+  --editor-color-theme-secondary: var(--rpf-raspberry-400);
+  --editor-color-theme-tertiary: var(--rpf-raspberry-900);
+  --editor-color-text: var(--rpf-white);
+  --editor-color-text-secondary: var(--rpf-text-secondary-darkmode);
+  --editor-color-action: var(--rpf-navy-400);
+
+  --rpf-input-background-color: var(--editor-color-layer-3);
+  --rpf-input-border-colour: var(--editor-color-text);
+  --rpf-input-color: var(--editor-color-text);
+  --rpf-label-hint-color: var(--editor-color-text-secondary);
+  --rpf-label-text-color: var(--editor-color-text);
+
+  --rpf-button-text-color: var(--rpf-black);
+  --rpf-button-background-color: var(--editor-color-action);
+  --rpf-button-background-color-hover: color-mix(
+    in srgb,
+    var(--editor-color-action),
+    white 15%
+  );
+  --rpf-button-background-color-active: color-mix(
+    in srgb,
+    var(--editor-color-action),
+    white 30%
+  );
+  --rpf-button-background-color-disabled: var(--rpf-grey-500);
+  --rpf-button-danger-text-color: var(--rpf-black);
+  --rpf-button-danger-background-color: var(--rpf-red-400);
+  --rpf-button-danger-background-color-hover: color-mix(
+    in srgb,
+    var(--rpf-button-danger-background-color),
+    white 15%
+  );
+  --rpf-button-danger-background-color-active: color-mix(
+    in srgb,
+    var(--rpf-button-danger-background-color),
+    white 30%
+  );
+
+  .rpf-button--secondary {
+    --rpf-button-text-color: transparent;
+  }
+}

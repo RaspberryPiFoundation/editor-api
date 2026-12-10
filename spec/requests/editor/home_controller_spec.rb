@@ -14,6 +14,14 @@ RSpec.describe Editor::HomeController do
       expect(response.body).to include('<h1>Code Editor</h1>')
     end
 
+    it 'renders the global nav without log in and the footer' do
+      host! 'editor.example.com'
+      get '/'
+      expect(response.body).to include('<rpf-global-nav')
+      expect(response.body).to include('hide-log-in="true"')
+      expect(response.body).to include('Raspberry Pi Foundation UK registered charity 1129409')
+    end
+
     it 'does not serve the Code Editor homepage on other hosts' do
       host! 'editor-api.example.com'
       get '/'
