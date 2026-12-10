@@ -109,8 +109,6 @@ class Ability
       school_teacher_can_manage_project?(user:, school:, project:)
     end
     can(%i[read update show_context], Project, school_id: school.id, lesson: { visibility: %w[teachers students], school_class: { teachers: { teacher_id: user.id } } })
-    can(%i[read update show_context], Project, school_id: school.id, lesson: { user_id: user.id, school_class_id: nil })
-    can(%i[read update show_context], Project, school_id: school.id, user_id: user.id, lesson_id: nil)
     teacher_project_ids = Project.where(
       school_id: school.id,
       remixed_from_id: nil,

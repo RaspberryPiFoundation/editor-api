@@ -17,8 +17,20 @@ RSpec.describe 'Project show requests' do
       stub_profile_api_create_safeguarding_flag
     end
 
-    context 'when loading own project' do
-      let!(:project) { create(:project, :with_instructions, school:, user_id: teacher.id, locale: nil) }
+    context 'when loading own non-school project' do
+      let!(:project) { create(:project, user_id: teacher.id, locale: nil) }
+
+      it 'returns success response' do
+        get("/api/projects/#{project.identifier}", headers:)
+
+        expect(response).to have_http_status(:ok)
+      end
+    end
+
+    context 'when loading own lesson project' do
+      let(:school_class) { create(:school_class, school:, teacher_ids: [teacher.id]) }
+      let(:lesson) { create(:lesson, school:, school_class:, user_id: teacher.id) }
+      let!(:project) { create(:project, :with_instructions, school:, lesson:, user_id: teacher.id, locale: nil) }
       let(:project_json) do
         {
           identifier: project.identifier,
