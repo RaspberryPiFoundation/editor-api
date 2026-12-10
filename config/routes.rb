@@ -1,6 +1,10 @@
 # frozen_string_literal: true
 
 Rails.application.routes.draw do
+  constraints(Editor::HostConstraint) do
+    mount Editor::Engine => '/'
+  end
+
   namespace :admin do
     mount GoodJob::Engine => 'good_job'
     resources :components

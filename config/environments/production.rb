@@ -82,8 +82,9 @@ Rails.application.configure do
 
   # Enable DNS rebinding protection and other `Host` header attacks.
   config.hosts = [
-    URI.parse(ENV.fetch('HOST_URL')).host
-  ]
+    ENV.fetch('HOST_URL'),
+    ENV.fetch('EDITOR_HOST_URL', nil)
+  ].compact_blank.map { |url| URI.parse(url).host }
 
   # Skip DNS rebinding protection for the default health check endpoint.
   # config.host_authorization = { exclude: ->(request) { request.path == "/up" } }
