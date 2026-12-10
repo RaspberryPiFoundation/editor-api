@@ -60,11 +60,9 @@ class Ability
     can :create, Project, user_id: user.id, school_id: nil
     can :create, Component, project: { user_id: user.id, school_id: nil }
 
-    # Any authenticated user can manage their own projects, unless the project belongs to a
-    # school they no longer have a role in (e.g. a teacher who has been removed from the school).
-    own_project_school_ids = [nil, *user.schools.pluck(:id)]
-    can %i[read update destroy], Project, user_id: user.id, school_id: own_project_school_ids
-    can %i[read update destroy], Component, project: { user_id: user.id, school_id: own_project_school_ids }
+    # Any authenticated user can manage their own projects not owned by a school.
+    can %i[read update destroy], Project, user_id: user.id, school_id: nil
+    can %i[read update destroy], Component, project: { user_id: user.id, school_id: nil }
   end
 
   def define_school_owner_abilities(school:)
@@ -111,6 +109,8 @@ class Ability
       school_teacher_can_manage_project?(user:, school:, project:)
     end
     can(%i[read update show_context], Project, school_id: school.id, lesson: { visibility: %w[teachers students], school_class: { teachers: { teacher_id: user.id } } })
+    can(%i[read update show_context], Project, school_id: school.id, lesson: { user_id: user.id, school_class_id: nil })
+    can(%i[read update show_context], Project, school_id: school.id, user_id: user.id, lesson_id: nil)
     teacher_project_ids = Project.where(
       school_id: school.id,
       remixed_from_id: nil,

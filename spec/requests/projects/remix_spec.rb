@@ -12,7 +12,8 @@ RSpec.describe 'Remix requests' do
   end
   let(:school) { create(:school) }
   let(:owner) { create(:owner, school:) }
-  let!(:original_project) { create(:project, school:, user_id: owner.id) }
+  let(:lesson) { create(:lesson, school:, user_id: owner.id) }
+  let!(:original_project) { create(:project, school:, lesson:, user_id: owner.id) }
 
   before do
     mock_phrase_generation
