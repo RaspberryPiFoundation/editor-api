@@ -10,8 +10,7 @@ RSpec.describe 'Admin school classes', type: :request do
   let(:school_class) { create(:school_class, school:, teacher_ids: [teacher.id, other_teacher.id]) }
 
   before do
-    allow(User).to receive(:from_omniauth).and_return(admin_user)
-    get '/auth/callback'
+    sign_in(admin_user)
     allow(User).to receive(:from_userinfo).with(ids: contain_exactly(teacher.id, other_teacher.id)).and_return([other_teacher, teacher])
   end
 

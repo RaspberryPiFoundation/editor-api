@@ -21,4 +21,4 @@ json.school_class do
   end
 end
 
-json.job_id @batch.id if defined?(@batch)
+json.job_id @batch.id

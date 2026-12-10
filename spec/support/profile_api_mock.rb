@@ -104,15 +104,6 @@ module ProfileApiMock
     allow(ProfileApiClient).to receive(:create_school_students_sso).and_return(responses)
   end
 
-  def stub_profile_api_create_school_students_sso_validation_error
-    allow(ProfileApiClient).to receive(:create_school_students_sso).and_raise(
-      ProfileApiClient::Student422Error.new(
-        [{ 'path' => '0.name', 'errorCode' => 'minLength.openapi.requestValidation', 'message' => 'must NOT have fewer than 1 characters', 'location' => 'body' },
-         { 'path' => '0.email', 'errorCode' => 'minLength.openapi.requestValidation', 'message' => 'must NOT have fewer than 3 characters', 'location' => 'body' }]
-      )
-    )
-  end
-
   def stub_profile_api_validate_school_students
     allow(ProfileApiClient).to receive(:validate_school_students)
   end
