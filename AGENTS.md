@@ -46,6 +46,7 @@ docker compose up
 ## Where to Look First
 - Routes: `config/routes.rb`. Auth: `config/initializers/rpi_auth.rb`, `app/controllers/concerns/identifiable.rb`.
 - Permissions: `app/models/ability.rb`. Domain ops: `lib/concepts/**`. Models: `app/models/**`. GraphQL: `app/graphql/**`.
+- Code Editor site (served on `EDITOR_HOST_URL`, being migrated from `editor-standalone`): `engines/editor`. Read `engines/editor/README.md` first.
 
 ## Security
 - Never commit secrets (`.env`, `config/master.key`, API tokens, webhook secrets).
