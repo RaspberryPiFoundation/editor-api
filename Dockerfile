@@ -24,7 +24,9 @@ RUN apt-get update \
   && rm -rf /var/lib/apt/lists/* /var/lib/apt/archives/*.deb
 COPY Gemfile Gemfile.lock .tool-versions /app/
 RUN bundle config set bin '/usr/local/bundle/bin'
-RUN bundle install --jobs 4 \
+RUN --mount=type=secret,id=bundle_github_token \
+  BUNDLE_RUBYGEMS__PKG__GITHUB__COM="$(cat /run/secrets/bundle_github_token)" \
+  bundle install --jobs 4 \
   && bundle binstubs --all \
   && bundle binstubs bundler --force
 

@@ -19,6 +19,8 @@ services:
   api:
     build:
       context: .
+      secrets:
+        - bundle_github_token
       target: builder
     image: editor-api:builder
     depends_on:
@@ -44,6 +46,7 @@ services:
     stdin_open: true # For docker run --interactive, i.e. keep STDIN open even if not attached
     tty: true # For docker run --tty, i.e. allocate a pseudo-TTY. Important to allow interactive byebug sessions
     environment:
+      - BUNDLE_RUBYGEMS__PKG__GITHUB__COM
       - POSTGRES_HOST
       - POSTGRES_DB
       - POSTGRES_PASSWORD
@@ -86,3 +89,7 @@ volumes:
   bundle-data-v2:
   node_modules:
   salesforce_connect_data:
+
+secrets:
+  bundle_github_token:
+    environment: BUNDLE_RUBYGEMS__PKG__GITHUB__COM
