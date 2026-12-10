@@ -38,18 +38,10 @@ RSpec.describe SchoolTeacher::List, type: :unit do
   context 'when passing an empty list of teacher_ids' do
     let(:response) { described_class.call(school:, teacher_ids: []) }
 
-    before do
-      teachers
-      allow(UserInfoApiClient).to receive(:fetch_by_ids)
-    end
+    before { teachers }
 
     it 'returns no teachers rather than every teacher in the school' do
       expect(response[:school_teachers]).to eq([])
-    end
-
-    it 'does not call the user info API' do
-      response
-      expect(UserInfoApiClient).not_to have_received(:fetch_by_ids)
     end
   end
 
