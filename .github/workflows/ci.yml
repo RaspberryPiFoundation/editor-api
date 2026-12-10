@@ -20,6 +20,11 @@ jobs:
   lint:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    permissions:
+      contents: read
+      packages: read
+    env:
+      BUNDLE_RUBYGEMS__PKG__GITHUB__COM: ${{ github.actor }}:${{ secrets.GITHUB_TOKEN }}
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -63,6 +68,7 @@ jobs:
       pull-requests: write
       packages: read
     env:
+      BUNDLE_RUBYGEMS__PKG__GITHUB__COM: ${{ github.actor }}:${{ secrets.GITHUB_TOKEN }}
       RAILS_ENV: test
       POSTGRES_DB: choco_cake_test
       POSTGRES_PASSWORD: password

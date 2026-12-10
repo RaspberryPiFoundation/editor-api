@@ -1,7 +1,14 @@
 version: 2
+registries:
+  github-rubygems:
+    type: rubygems-server
+    url: https://rubygems.pkg.github.com/RaspberryPiFoundation
+    token: ${{secrets.BUNDLE_RUBYGEMS__PKG__GITHUB__COM}}
 updates:
 - package-ecosystem: "bundler"
   directory: "/" # Location of package manifests
+  registries:
+    - github-rubygems
   cooldown:
     default-days: 10
   schedule:
