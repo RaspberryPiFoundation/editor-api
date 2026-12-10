@@ -35,6 +35,35 @@ repo, where it is a client-side React app that talks to this repo's API.
 - Specs live in the main suite under `spec/requests/editor/`. They set
   `EDITOR_HOST_URL` with `ClimateControl` and the request host with `host!`.
 
+## Styles, layout and design system
+
+- Design system styles and Rails components come from the
+  [`design_system_rails`](https://github.com/RaspberryPiFoundation/design-system/tree/main/gems/rails)
+  gem, installed from the RaspberryPiFoundation GitHub Packages registry
+  (needs `BUNDLE_RUBYGEMS__PKG__GITHUB__COM`, see `.env.example`). The layout
+  links the design-system-core CSS from `static.raspberrypi.org`, pinned to the
+  same core version as `editor-standalone` (`releases/v2.5.1`).
+- The engine's own CSS is in `app/assets/stylesheets/editor/`, served by
+  Propshaft with no Sass build. Each file mirrors a SCSS file in
+  `editor-standalone/src/assets/stylesheets/` (`index.css` ↔ `index.scss`,
+  `app.css` ↔ `App.scss`, `footer.css` ↔ `Footer.scss`). When migrating, drop
+  `@use`/`@forward` and `//` comments, and replace design system mixins with
+  the properties they output. CSS nesting is fine.
+- The layout (`app/views/layouts/editor/application.html.erb`) matches
+  `apps/editor/index.html` and `EditorAppContent.jsx`: the global nav web
+  component from `static.raspberrypi.org`, page content, then the footer.
+  Log in and sign up are hidden in the global nav until authentication is
+  migrated. The secondary nav is not migrated yet.
+- Third-party scripts, enabled by environment variables:
+  - Google Tag Manager: `EDITOR_GOOGLE_TAG_MANAGER_ID` (via the gem's
+    `GoogleTagManagerComponent`).
+  - Plausible: `EDITOR_PLAUSIBLE_DATA_DOMAIN`, `EDITOR_PLAUSIBLE_SOURCE` and
+    `EDITOR_PLAUSIBLE_REQUIRES_INIT`.
+  - Google APIs (`apis.google.com/js/api.js`) is always loaded.
+- Text uses Rails I18n under `editor.*` in `config/locales/`. Only English
+  exists so far; `editor-standalone` has the other translations in
+  `public/translations/*.json`.
+
 ## Source in `editor-standalone`
 
 - Editor-specific code: `apps/editor/` (routes in
@@ -61,3 +90,5 @@ Routes to migrate (most are under a `/:locale` prefix):
 
 - [x] Engine scaffold, responding on `EDITOR_HOST_URL` with a placeholder
       homepage (`Editor::HomeController#show`).
+- [x] Layout: global nav (log in hidden), footer, analytics scripts and web
+      app manifest.

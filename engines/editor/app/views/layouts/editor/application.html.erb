@@ -1,14 +1,29 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="<%= I18n.locale %>">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
     <meta name="description" content="Code Editor, created by the Raspberry Pi Foundation" />
+    <link rel="manifest" href="<%= manifest_path %>" />
+    <%= favicon_link_tag 'editor/favicon.ico' %>
+    <%= render DesignSystem::Meta::GoogleTagManagerComponent.new(gtm_container_id: ENV.fetch('EDITOR_GOOGLE_TAG_MANAGER_ID', nil)) %>
+    <%= render 'editor/shared/plausible' %>
+    <script src="https://apis.google.com/js/api.js" defer></script>
+    <script type="module" src="https://static.raspberrypi.org/js/global-nav-web-component/releases/v1.8.9/rpf-global-nav.esm.js"></script>
     <title>Code Editor | Raspberry Pi</title>
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
+    <%= stylesheet_link_tag design_system_stylesheet_url(release_path: 'releases/v2.5.1') %>
+    <%= stylesheet_link_tag 'editor/index', 'editor/app', 'editor/footer' %>
   </head>
   <body>
-    <%= yield %>
+    <div id="root">
+      <div id="app" class="--light app--editor">
+        <%= render 'editor/shared/global_nav' %>
+        <%= yield %>
+        <%= render 'editor/shared/footer' %>
+      </div>
+    </div>
   </body>
 </html>

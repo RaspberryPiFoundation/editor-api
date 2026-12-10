@@ -1,0 +1,24 @@
+<script>
+  (function () {
+    const config = <%= {
+      domain: ENV.fetch('EDITOR_PLAUSIBLE_DATA_DOMAIN', ''),
+      source: ENV.fetch('EDITOR_PLAUSIBLE_SOURCE', '')
+    }.to_json.html_safe %>;
+
+    window.plausible =
+      window.plausible ||
+      function () {
+        (window.plausible.q = window.plausible.q || []).push(arguments);
+      };
+
+    if (!config.domain || !config.source) {
+      return;
+    }
+
+    const script = document.createElement("script");
+    script.async = true;
+    script.setAttribute("data-domain", config.domain);
+    script.src = config.source;
+    document.head.appendChild(script);
+  })();
+</script>

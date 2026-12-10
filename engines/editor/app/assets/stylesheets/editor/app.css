@@ -1,0 +1,139 @@
+a:not(:where(.rpf-button)) {
+  color: var(--editor-color-action);
+  &:focus-visible {
+    background-clip: padding-box;
+    outline-offset: 3px;
+    outline: 3px solid var(--editor-color-action);
+  }
+}
+
+button:not(:where(.rpf-button)) {
+  all: initial;
+  border: 3px solid transparent;
+  cursor: pointer;
+
+  &:focus-visible {
+    background-clip: padding-box;
+    border: 3px solid var(--editor-color-action);
+    outline: none;
+  }
+}
+
+input {
+  font-family:
+    "Roboto",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    "Oxygen",
+    "Ubuntu",
+    "Cantarell",
+    "Fira Sans",
+    "Droid Sans",
+    "Helvetica Neue",
+    sans-serif;
+}
+
+.--light {
+  background-color: var(--editor-color-layer-1);
+  color: var(--rpf-text-primary);
+  caret-color: var(--rpf-black);
+
+  .pythonrunner-input {
+    color: rgb(36, 103, 236);
+  }
+
+  svg {
+    fill: var(--rpf-black);
+  }
+}
+
+.--dark {
+  background-color: var(--rpf-grey-900);
+  color: var(--rpf-white);
+  caret-color: var(--rpf-white);
+
+  .pythonrunner-input {
+    color: rgb(36, 186, 236);
+  }
+
+  svg {
+    fill: var(--rpf-white);
+  }
+}
+
+#app {
+  display: flex;
+  flex-flow: column;
+  font-family:
+    "Roboto",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    "Oxygen",
+    "Ubuntu",
+    "Cantarell",
+    "Fira Sans",
+    "Droid Sans",
+    "Helvetica Neue",
+    sans-serif;
+  font-size: var(--font-size-1);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-1-5);
+
+  hyphens: auto;
+  hyphenate-limit-chars: 10 4 4;
+  code,
+  var,
+  kbd,
+  samp,
+  tt,
+  dir,
+  listing,
+  plaintext,
+  xmp,
+  abbr,
+  acronym,
+  blockquote,
+  q {
+    hyphens: none;
+  }
+}
+
+html,
+body,
+#root,
+#app {
+  overflow: auto;
+  block-size: 100%;
+  block-size: -moz-available;
+  block-size: -webkit-stretch;
+  block-size: stretch;
+  block-size: 100vh;
+  block-size: 100dvh;
+}
+
+::part(editor-root) {
+  display: block;
+  flex: 1 1 auto;
+  block-size: 100%;
+}
+
+::part(sidebar-plugin-panel-container) {
+  block-size: 100%;
+}
+
+::part(sidebar-plugin-button-container) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.visually-hidden {
+  clip-path: inset(50%);
+  block-size: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  inline-size: 1px;
+}

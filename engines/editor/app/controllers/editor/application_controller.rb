@@ -2,5 +2,6 @@
 
 module Editor
   class ApplicationController < ActionController::Base
+    helper DesignSystem::StylesheetUrlHelper
   end
 end
