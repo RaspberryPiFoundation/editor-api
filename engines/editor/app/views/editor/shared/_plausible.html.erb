@@ -1,7 +1,7 @@
 <script>
   (function () {
     const config = <%= {
-      domain: ENV.fetch('EDITOR_PLAUSIBLE_DATA_DOMAIN', ''),
+      domain: Editor::HostConstraint.editor_host,
       source: ENV.fetch('EDITOR_PLAUSIBLE_SOURCE', '')
     }.to_json.html_safe %>;
 
