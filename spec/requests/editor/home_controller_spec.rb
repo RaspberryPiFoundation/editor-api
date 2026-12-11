@@ -5,7 +5,9 @@ require 'rails_helper'
 RSpec.describe Editor::HomeController do
   describe 'GET /' do
     around do |example|
-      ClimateControl.modify(EDITOR_HOST_URL: 'https://editor.example.com') { example.run }
+      ClimateControl.modify(EDITOR_HOST_URL: 'https://editor.example.com', EDITOR_HYDRA_CLIENT_ID: 'editor-app') do
+        example.run
+      end
     end
 
     it 'shows the Code Editor homepage on the editor host' do
@@ -14,12 +16,23 @@ RSpec.describe Editor::HomeController do
       expect(response.body).to include('<h1>Code Editor</h1>')
     end
 
-    it 'renders the global nav without log in and the footer' do
+    it 'renders the global nav with log in and the footer' do
       host! 'editor.example.com'
       get '/'
       expect(response.body).to include('<rpf-global-nav')
-      expect(response.body).to include('hide-log-in="true"')
+      expect(response.body).to include('logged-in="false"', 'log-in-path="/auth/rpi"', 'log-out-path="/logout"')
       expect(response.body).to include('Raspberry Pi Foundation UK registered charity 1129409')
+    end
+
+    it 'shows the user as logged in with their project names after logging in on the editor host' do
+      user = build(:user)
+      create(:project, user_id: user.id, name: 'My project')
+      create(:project, name: 'Someone else\'s project')
+      host! 'editor.example.com'
+      sign_in(user)
+      get '/'
+      expect(response.body).to include('logged-in="true"', '<li>My project</li>')
+      expect(response.body).not_to include('Someone else')
     end
 
     it 'does not serve the Code Editor homepage on other hosts' do

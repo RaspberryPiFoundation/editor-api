@@ -12,12 +12,14 @@ class User
     country_code
     email
     email_verified
+    expires_at
     id
     name
     nickname
     picture
     postcode
     profile
+    refresh_token
     school_id
     token
     username
@@ -111,6 +113,8 @@ class User
     args = auth.extra.raw_info.to_h.slice(*ATTRIBUTES)
     args['id'] = auth.uid
     args['token'] = auth.credentials&.token
+    args['refresh_token'] = auth.credentials&.refresh_token
+    args['expires_at'] = Time.current.to_i + auth.credentials.expires_in if auth.credentials&.expires_in
 
     new(args)
   end
