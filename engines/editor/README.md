@@ -18,6 +18,10 @@ where it is a client-side React app that talks to this repo's API.
 - The engine is served only on the host in `EDITOR_HOST_URL`. The host app's own
   routes are not served on that host.
 - Pages use the editor layout, which has the RPF global nav and the footer.
+- Log in uses `rpi_auth`, like the admin site. On the editor host, `Editor::AuthSetup`
+  switches it to the same Hydra client, scope and brand as `editor-standalone`
+  (`EDITOR_HYDRA_CLIENT_ID`). The engine has its own `/logout` so that users return to
+  the editor host.
 - Styles come from the [`design_system_rails`](https://github.com/RaspberryPiFoundation/design-system/tree/main/gems/rails)
   gem plus the engine's CSS in `app/assets/stylesheets/editor/`. That CSS is
   converted from `editor-standalone`'s SCSS so that no Sass build is needed.

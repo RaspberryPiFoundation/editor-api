@@ -8,6 +8,9 @@
     'ga-IE': { url: '/ga-IE', text: 'Gaeilge' }
   }.to_json %>"
   theme="light"
-  hide-log-in="true"
+  logged-in="<%= current_user.present? %>"
+  log-in-path="<%= main_app.rpi_auth_login_path %>"
+  log-in-token="<%= form_authenticity_token %>"
+  log-out-path="<%= logout_path %>"
   hide-sign-up="true"
 ></rpf-global-nav>

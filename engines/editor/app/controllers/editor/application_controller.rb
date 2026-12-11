@@ -2,6 +2,8 @@
 
 module Editor
   class ApplicationController < ActionController::Base
+    include RpiAuth::Controllers::CurrentUser
+
     helper DesignSystem::StylesheetUrlHelper
   end
 end
