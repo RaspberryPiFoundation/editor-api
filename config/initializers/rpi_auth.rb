@@ -9,7 +9,11 @@ RpiAuth.configure do |config|
   config.identity_url = ENV.fetch('IDENTITY_PUBLIC_URL') { ENV.fetch('IDENTITY_URL', nil) }
   config.user_model = 'User'
   config.scope = 'openid email profile roles force-consent'
-  config.success_redirect = -> { current_user&.admin? ? main_app.admin_root_path : main_app.root_path }
+  config.success_redirect = lambda {
+    admin_on_admin_host = current_user&.admin? && Editor::NonEditorHostConstraint.matches?(request)
+    admin_on_admin_host ? main_app.admin_root_path : main_app.root_path
+  }
+  config.setup = Editor::AuthSetup
   config.bypass_auth = ENV['BYPASS_OAUTH'].present?
 end
 
