@@ -148,7 +148,7 @@ RSpec.describe User do
     end
     let(:info) { info_without_organisations }
     let(:user) { described_class.new(info) }
-    let(:credentials) { { token: 'token' } }
+    let(:credentials) { { token: 'token', refresh_token: 'refresh-token', expires_in: 3600 } }
 
     let(:auth) do
       OmniAuth::AuthHash.new(
@@ -175,8 +175,10 @@ RSpec.describe User do
       expect(auth_subject.name).to eq 'John Doe'
     end
 
-    it 'returns a user with the access token supplied in credentials' do
-      expect(auth_subject.token).to eq 'token'
+    it 'returns a user with the tokens and expiry supplied in credentials' do
+      expect(auth_subject).to have_attributes(
+        token: 'token', refresh_token: 'refresh-token', expires_at: be_within(5).of(Time.current.to_i + 3600)
+      )
     end
 
     it 'returns a user with the correct email' do
