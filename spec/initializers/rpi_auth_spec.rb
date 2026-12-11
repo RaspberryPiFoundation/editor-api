@@ -24,7 +24,7 @@ RSpec.describe 'RpiAuth setup' do # rubocop:disable RSpec/DescribeClass
     setup_strategy_for('https://editor.example.com/auth/rpi')
 
     expect(strategy.options).to include(
-      scope: 'openid email profile force-consent allow-u13-login roles',
+      scope: 'openid email profile force-consent allow-u13-login roles offline',
       extra_authorize_params: { 'brand' => 'editor' },
       client_auth_method: :none,
       pkce: true

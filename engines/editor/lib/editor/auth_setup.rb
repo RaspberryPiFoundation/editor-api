@@ -2,7 +2,7 @@
 
 module Editor
   class AuthSetup
-    SCOPE = 'openid email profile force-consent allow-u13-login roles'
+    SCOPE = 'openid email profile force-consent allow-u13-login roles offline'
     BRAND = 'editor'
 
     def self.call(options)
