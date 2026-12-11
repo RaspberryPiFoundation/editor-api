@@ -1,1 +1,8 @@
 <h1>Code Editor</h1>
+<% if @projects.any? %>
+  <ul>
+    <% @projects.each do |project| %>
+      <li><%= project.name %></li>
+    <% end %>
+  </ul>
+<% end %>
