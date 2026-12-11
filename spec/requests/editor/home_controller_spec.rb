@@ -24,11 +24,15 @@ RSpec.describe Editor::HomeController do
       expect(response.body).to include('Raspberry Pi Foundation UK registered charity 1129409')
     end
 
-    it 'shows the user as logged in after logging in on the editor host' do
+    it 'shows the user as logged in with their project names after logging in on the editor host' do
+      user = build(:user)
+      create(:project, user_id: user.id, name: 'My project')
+      create(:project, name: 'Someone else\'s project')
       host! 'editor.example.com'
-      sign_in(build(:user))
+      sign_in(user)
       get '/'
-      expect(response.body).to include('logged-in="true"')
+      expect(response.body).to include('logged-in="true"', '<li>My project</li>')
+      expect(response.body).not_to include('Someone else')
     end
 
     it 'does not serve the Code Editor homepage on other hosts' do
