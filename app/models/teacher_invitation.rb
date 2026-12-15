@@ -13,6 +13,11 @@ class TeacherInvitation < ApplicationRecord
     email_address
   end
 
+  def cancelled_for?(user)
+    removed_at = Role.unscoped.teacher.where(user_id: user.id, school_id:).pick(:archived_at)
+    removed_at.present? && removed_at > created_at
+  end
+
   private
 
   def send_invitation_email

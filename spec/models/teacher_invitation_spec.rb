@@ -64,4 +64,31 @@ RSpec.describe TeacherInvitation do
 
     expect(described_class.find_by(email_address: 'teacher@example.com')).to be_nil
   end
+
+  describe '#cancelled_for?' do
+    let(:invitation) { create(:teacher_invitation) }
+    let(:user) { build(:user) }
+
+    it 'is false when the user has never had a teacher role in the school' do
+      expect(invitation.cancelled_for?(user)).to be(false)
+    end
+
+    it 'is false when the user is a teacher in the school' do
+      Role.teacher.create!(user_id: user.id, school: invitation.school)
+
+      expect(invitation.cancelled_for?(user)).to be(false)
+    end
+
+    it 'is true when the teacher was removed after the invitation was sent' do
+      Role.teacher.create!(user_id: user.id, school: invitation.school).archive!
+
+      expect(invitation.cancelled_for?(user)).to be(true)
+    end
+
+    it 'is false when the teacher was removed before the invitation was sent' do
+      Role.teacher.create!(user_id: user.id, school: invitation.school, archived_at: 1.day.ago)
+
+      expect(invitation.cancelled_for?(user)).to be(false)
+    end
+  end
 end
