@@ -199,3 +199,13 @@
     }
   }
 }
+
+.editor-project-list__menu {
+  display: none;
+  position: relative;
+
+  @media screen and (max-width: 600px) {
+    display: block;
+    grid-column: span 1;
+  }
+}
