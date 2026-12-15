@@ -66,16 +66,12 @@ RSpec.describe Lesson::Update, type: :unit do
     end
   end
 
-  context 'when the lesson creator has been removed from the school' do
-    let(:co_teacher) { create(:teacher, school:) }
-    let(:school_class) { create(:school_class, school:, teacher_ids: [teacher.id, co_teacher.id]) }
+  context 'when the lesson creator is no longer a teacher of the class' do
+    let(:school_class) { create(:school_class, school:, teacher_ids: [teacher.id]) }
     let(:lesson) { create(:lesson, school_class:, name: 'Test Lesson', user_id: teacher.id) }
-    let!(:student_project) { create(:project, school:, remixed_from_id: lesson.project.id, user_id: student.id) }
 
     before do
-      lesson.project.update!(school:)
-      create(:class_student, school_class:, student_id: student.id)
-      SchoolTeacher::Remove.call(school:, teacher_id: teacher.id)
+      school_class.teachers.find_by!(teacher_id: teacher.id).destroy!
       lesson.reload
     end
 

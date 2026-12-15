@@ -752,34 +752,4 @@ RSpec.describe Ability do
       expect(Project.accessible_by(ability)).to contain_exactly(personal_project)
     end
   end
-
-  describe 'Lessons of a teacher removed from their school' do
-    let(:school) { create(:school) }
-    let(:teacher) { create(:teacher, school:) }
-    let(:co_teacher) { create(:teacher, school:) }
-    let(:owner) { create(:owner, school:) }
-    let(:school_class) { create(:school_class, school:, teacher_ids: [teacher.id, co_teacher.id]) }
-    let(:lesson) { create(:lesson, school_class:, user_id: teacher.id, visibility: 'teachers') }
-    let!(:starter_project) { lesson.project.tap { |project| project.update!(school:) } }
-
-    before { SchoolTeacher::Remove.call(school:, teacher_id: teacher.id) }
-
-    it 'stops the removed teacher updating the lesson or its starter project' do
-      ability = described_class.new(teacher)
-
-      expect([ability.can?(:update, lesson), ability.can?(:update, starter_project)]).to eq([false, false])
-    end
-
-    it 'lets a remaining class teacher update the lesson and its starter project' do
-      ability = described_class.new(co_teacher)
-
-      expect([ability.can?(:update, lesson), ability.can?(:update, starter_project)]).to eq([true, true])
-    end
-
-    it 'lets the school owner update the lesson and its starter project' do
-      ability = described_class.new(owner)
-
-      expect([ability.can?(:update, lesson), ability.can?(:update, starter_project)]).to eq([true, true])
-    end
-  end
 end

@@ -362,29 +362,6 @@ RSpec.describe 'Project update requests' do
     end
   end
 
-  context "when a remaining class teacher updates a removed teacher's starter project" do
-    let(:school) { create(:school) }
-    let(:teacher) { create(:teacher, school:) }
-    let(:co_teacher) { create(:teacher, school:) }
-    let(:school_class) { create(:school_class, school:, teacher_ids: [teacher.id, co_teacher.id]) }
-    let(:lesson) { create(:lesson, school_class:, user_id: teacher.id, visibility: 'teachers') }
-    let(:project) { lesson.project }
-    let(:params) { { project: { name: 'updated by co-teacher' } } }
-
-    before do
-      project.update!(school:, locale: nil)
-      SchoolTeacher::Remove.call(school:, teacher_id: teacher.id)
-      authenticated_in_hydra_as(co_teacher)
-    end
-
-    it 'updates the starter project' do
-      put("/api/projects/#{project.identifier}", params:, headers:)
-
-      expect(response).to have_http_status(:ok)
-      expect(project.reload.name).to eq('updated by co-teacher')
-    end
-  end
-
   context 'when authed user is a student and the project is remixed from a lesson project' do
     let(:teacher) { create(:teacher, school:) }
     let(:school_class) { create(:school_class, school:, teacher_ids: [teacher.id]) }

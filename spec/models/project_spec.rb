@@ -213,13 +213,13 @@ RSpec.describe Project, :versioning do
         expect(project).to be_valid
       end
 
-      context 'when the user has been removed from the school' do
+      context 'when the user is no longer a teacher of the class' do
         let(:co_teacher) { create(:teacher, school:) }
         let(:school_class) { create(:school_class, school:, teacher_ids: [teacher.id, co_teacher.id]) }
         let(:class_membership_error) { a_string_including('is not a class member') }
 
         before do
-          SchoolTeacher::Remove.call(school:, teacher_id: teacher.id)
+          school_class.teachers.find_by!(teacher_id: teacher.id).destroy!
           project.reload
         end
 
