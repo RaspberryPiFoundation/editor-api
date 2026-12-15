@@ -4,37 +4,47 @@ class Lesson
   class Update
     class << self
       def call(lesson:, lesson_params:)
+        response = OperationResponse.new
+        response[:lesson] = lesson
+
         ActiveRecord::Base.transaction do
-          response = OperationResponse.new
-          response[:lesson] = lesson
-          response[:lesson].assign_attributes(lesson_params)
-          response[:lesson].save!
-          if lesson_params[:name].present?
-            rename_lesson_project(lesson: response[:lesson], name: lesson_params[:name])
-            rename_lesson_remixes(lesson: response[:lesson], name: lesson_params[:name])
-          end
-          response
-        rescue StandardError => e
-          Sentry.capture_exception(e)
-          errors = response[:lesson].errors.full_messages.join(',')
-          response[:error] = "Error updating lesson: #{errors}"
-          response
+          lesson.assign_attributes(lesson_params)
+          lesson.save!
+          rename_lesson_projects(lesson) if lesson_params[:name].present?
+        end
+
+        response
+      rescue StandardError => e
+        Sentry.capture_exception(e)
+        response[:error] = "Error updating lesson: #{error_details(lesson, e)}"
+        lesson.restore_attributes
+        response
+      end
+
+      private
+
+      def rename_lesson_projects(lesson)
+        return unless lesson.project
+
+        rename_project(lesson.project, lesson.name)
+        Project.where(remixed_from_id: lesson.project.id).find_each do |remix|
+          rename_project(remix, lesson.name)
         end
       end
 
-      def rename_lesson_project(lesson:, name:)
-        return unless lesson.project
-
-        lesson.project.update!(name:)
+      def rename_project(project, name)
+        project.update!(name:) unless project.name == name
       end
 
-      def rename_lesson_remixes(lesson:, name:)
-        return unless lesson.project
-
-        lesson_remixes = Project.where(remixed_from_id: lesson.project.id)
-        lesson_remixes.each do |remix|
-          remix.update!(name:)
+      def error_details(lesson, error)
+        record = error.record if error.is_a?(ActiveRecord::RecordInvalid)
+        record_messages = record&.errors&.full_messages
+        if record_messages.present?
+          prefix = record.equal?(lesson) ? '' : "#{record.model_name.human}: "
+          return "#{prefix}#{record_messages.join(', ')}"
         end
+
+        lesson.errors.full_messages.join(', ').presence || 'an unexpected error occurred'
       end
     end
   end
