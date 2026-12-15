@@ -10,6 +10,10 @@ en:
       safeguarding: Safeguarding
       terms_and_conditions: Terms & Conditions
     projects:
+      actions_menu:
+        delete: Delete
+        label: Open project menu
+        rename: Rename
       index:
         empty: No projects created yet
         home: Code Editor home
