@@ -9,3 +9,21 @@ en:
       privacy: Privacy
       safeguarding: Safeguarding
       terms_and_conditions: Terms & Conditions
+    projects:
+      index:
+        empty: No projects created yet
+        home: Code Editor home
+        new_project: Create a new project
+        text: Select a project to continue coding, view, or edit it.
+        title: Your projects
+      project:
+        delete: Delete
+        delete_label: Delete project
+        rename: Rename
+        rename_label: Rename project
+        time_ago: "%{time} ago"
+        types:
+          code_editor_scratch: Blocks
+          html: Web
+          python: Python
+        updated: Edited

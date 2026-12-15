@@ -1,0 +1,38 @@
+.editor-project-header {
+  h1 {
+    margin: var(--space-1) 0;
+  }
+
+  h3 {
+    @media screen and (min-width: 768px) {
+      margin-block-end: 0;
+    }
+  }
+
+  .--dark & {
+    background: var(--rpf-grey-600);
+  }
+
+  .--light & {
+    background: var(--rpf-white);
+  }
+}
+
+.editor-project-header__inner {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--rpf-white);
+  border-block-start: 1px solid var(--rpf-grey-150);
+  padding: var(--space-4);
+  gap: var(--space-3);
+}
+
+.editor-project-header__action {
+  @media screen and (min-width: 768px) {
+    margin-inline-start: auto;
+  }
+
+  .btn {
+    margin: 0;
+  }
+}
