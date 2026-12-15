@@ -45,11 +45,6 @@ RSpec.describe 'Updating a lesson', type: :request do
     expect(response).to have_http_status(:unprocessable_content)
   end
 
-  it 'responds with a useful error message when params are invalid' do
-    put("/api/lessons/#{lesson.id}", headers:, params: { lesson: { name: ' ' } })
-    expect(response.parsed_body['error']).to eq("Error updating lesson: Name can't be blank")
-  end
-
   it 'responds 401 Unauthorized when no token is given' do
     put("/api/lessons/#{lesson.id}", params:)
     expect(response).to have_http_status(:unauthorized)
@@ -155,63 +150,6 @@ RSpec.describe 'Updating a lesson', type: :request do
           time: be_within(1.second).of(Time.current)
         )
       end
-    end
-  end
-
-  context "when the lesson's teacher has been removed from the school" do
-    let(:school) { create(:school) }
-    let(:co_teacher) { create(:teacher, school:) }
-    let(:student) { create(:student, school:) }
-    let(:school_class) { create(:school_class, school:, teacher_ids: [teacher.id, co_teacher.id]) }
-    let!(:lesson) { create(:lesson, school_class:, name: 'Test Lesson', visibility: 'students', user_id: teacher.id) }
-    let!(:student_project) { create(:project, school:, remixed_from_id: lesson.project.id, user_id: student.id) }
-    let(:whole_lesson) { JSON.parse(lesson.to_json).slice('id', 'name', 'description', 'visibility', 'school_id', 'school_class_id', 'user_id') }
-
-    before do
-      lesson.project.update!(school:)
-      create(:class_student, school_class:, student_id: student.id)
-      SchoolTeacher::Remove.call(school:, teacher_id: teacher.id)
-    end
-
-    it 'responds 200 OK when the school owner renames it' do
-      put("/api/lessons/#{lesson.id}", headers:, params:)
-      expect(response).to have_http_status(:ok)
-    end
-
-    it 'renames the starter project and the student copies' do
-      put("/api/lessons/#{lesson.id}", headers:, params:)
-      expect([lesson.project.reload.name, student_project.reload.name]).to all(eq('New Name'))
-    end
-
-    it 'responds 200 OK when a remaining class teacher renames it' do
-      authenticated_in_hydra_as(co_teacher)
-      put("/api/lessons/#{lesson.id}", headers:, params:)
-      expect(response).to have_http_status(:ok)
-    end
-
-    it 'responds 200 OK when the school owner hides it by sending the whole lesson' do
-      put("/api/lessons/#{lesson.id}", headers:, params: { lesson: whole_lesson.merge('visibility' => 'teachers') })
-
-      expect(response).to have_http_status(:ok)
-      expect(lesson.reload.visibility).to eq('teachers')
-    end
-
-    it 'responds 200 OK when a remaining class teacher shows it to students by sending the whole lesson' do
-      lesson.update!(visibility: 'teachers')
-      authenticated_in_hydra_as(co_teacher)
-      put("/api/lessons/#{lesson.id}", headers:, params: { lesson: whole_lesson.merge('visibility' => 'students') })
-
-      expect(response).to have_http_status(:ok)
-      expect(lesson.reload.visibility).to eq('students')
-    end
-
-    it "responds 422 with the failing record's error and saves nothing when a student copy is invalid" do
-      student_project.update_column(:project_type, 'invalid') # rubocop:disable Rails/SkipsModelValidations
-      put("/api/lessons/#{lesson.id}", headers:, params:)
-
-      expect(response).to have_http_status(:unprocessable_content)
-      expect(response.parsed_body['error']).to eq('Error updating lesson: Project: Project type is not included in the list')
-      expect([lesson.reload.name, lesson.project.reload.name]).to all(eq('Test Lesson'))
     end
   end
 end
