@@ -1,0 +1,38 @@
+.back-button {
+  color: var(--rpf-black);
+}
+
+.back-button.back-button::before {
+  background-color: var(--rpf-grey-50);
+  border-color: var(--rpf-grey-50);
+  border-radius: var(--space-1);
+  color: var(--rpf-black);
+}
+
+.back-button:hover.back-button:hover::before {
+  background-color: var(--rpf-grey-100);
+  border-color: var(--rpf-grey-100);
+}
+
+.back-button:active.back-button:active::before {
+  background-color: var(--rpf-grey-150);
+  border-color: var(--rpf-grey-150);
+}
+
+.--dark {
+  .back-button.back-button::before {
+    background-color: var(--rpf-grey-700);
+    border-color: var(--rpf-grey-700);
+    color: var(--rpf-white);
+  }
+
+  .back-button:hover.back-button:hover::before {
+    background-color: var(--rpf-grey-600);
+    border-color: var(--rpf-grey-600);
+  }
+
+  .back-button:active.back-button:active::before {
+    background-color: var(--rpf-grey-500);
+    border-color: var(--rpf-grey-500);
+  }
+}
