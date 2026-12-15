@@ -7,17 +7,18 @@ class Lesson
         response = OperationResponse.new
         response[:lesson] = lesson
 
-        ActiveRecord::Base.transaction do
-          lesson.assign_attributes(lesson_params)
-          lesson.save!
-          rename_lesson_projects(lesson) if lesson_params[:name].present?
+        begin
+          ActiveRecord::Base.transaction do
+            lesson.assign_attributes(lesson_params)
+            lesson.save!
+            rename_lesson_projects(lesson) if lesson_params[:name].present?
+          end
+        rescue StandardError => e
+          Sentry.capture_exception(e)
+          response[:error] = "Error updating lesson: #{error_details(lesson, e)}"
+          lesson.restore_attributes
         end
 
-        response
-      rescue StandardError => e
-        Sentry.capture_exception(e)
-        response[:error] = "Error updating lesson: #{error_details(lesson, e)}"
-        lesson.restore_attributes
         response
       end
 
@@ -37,7 +38,7 @@ class Lesson
       end
 
       def error_details(lesson, error)
-        record = error.record if error.is_a?(ActiveRecord::RecordInvalid)
+        record = error.is_a?(ActiveRecord::RecordInvalid) ? error.record : nil
         record_messages = record&.errors&.full_messages
         if record_messages.present?
           prefix = record.equal?(lesson) ? '' : "#{record.model_name.human}: "
