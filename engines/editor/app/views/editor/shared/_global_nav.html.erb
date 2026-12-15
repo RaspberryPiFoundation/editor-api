@@ -1,12 +1,6 @@
 <rpf-global-nav
-  locale="<%= I18n.locale %>"
-  locales="<%= {
-    en: { url: '/en', text: 'English (Global)' },
-    'en-US': { url: '/en-US', text: 'English (US)' },
-    'es-LA': { url: '/es-LA', text: 'Español (Latinoamericano)' },
-    'fr-FR': { url: '/fr-FR', text: 'Français' },
-    'ga-IE': { url: '/ga-IE', text: 'Gaeilge' }
-  }.to_json %>"
+  locale="<%= current_locale %>"
+  locales="<%= Editor::LOCALES.to_h { |locale, text| [locale, { url: home_path(locale:), text: }] }.to_json %>"
   theme="light"
   logged-in="<%= current_user.present? %>"
   log-in-path="<%= main_app.rpi_auth_login_path %>"
