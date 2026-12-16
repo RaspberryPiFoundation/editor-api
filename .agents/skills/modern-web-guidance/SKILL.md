@@ -19,13 +19,13 @@ in `engines/editor`, before writing an ad-hoc solution.
 
 These rules win over anything in a retrieved guide.
 
-- **Migration parity first.** The site is being ported from
-  `editor-standalone` (`apps/editor/src` and `src/`), and
-  `engines/editor/README.md` says to keep behaviour, HTML and CSS the same
-  unless there is a reason to change them. When porting a page, match the
-  source. Fix accessibility or correctness bugs a guide shows up, and say
-  so in the PR description; list other modernisations a guide suggests
-  there as follow-ups rather than making them.
+- **Migration parity first.** While a page is being ported into the
+  engine, follow `engines/editor/README.md`: keep its behaviour, HTML and
+  CSS the same as the page it replaces unless there is a reason to change
+  them. Fix accessibility or correctness bugs a guide shows up, and say so
+  in the PR description; list other modernisations a guide suggests there
+  as follow-ups rather than making them. New pages and pages already ported
+  have no source to match.
 - **Design system first.** Use the `design_system_rails` ViewComponents
   (`DesignSystem::...`, as in `layouts/editor/application.html.erb`) and the
   design system CSS classes and tokens where they cover the need. Check
@@ -42,8 +42,7 @@ These rules win over anything in a retrieved guide.
   on polyfills, `import()` and bundlers. Don't add inline event handlers;
   put any script that must be added in a partial under `editor/shared/`,
   like `_plausible.html.erb`.
-- **Browser support** follows editor-standalone's `browserslist`
-  (`>0.2%, not dead, not op_mini all`). Keep the guides' default: Baseline
+- **Browser support** targets `>0.2%, not dead, not op_mini all`. Keep the guides' default: Baseline
   Widely available features need no fallback; for anything newer, apply
   the fallback the guide gives.
 - **Copy** goes in `engines/editor/config/locales/en.yml` under `editor:`
@@ -67,9 +66,8 @@ When the CLI's output suggests a command, such as the `retrieveCommand` in
 `legacy-scan` results, run it in the pinned `npx --yes` form instead.
 
 To update, choose a release at least 7 days old (nothing here enforces
-that; editor-standalone's Yarn age gate does), change `1.0.4` everywhere in
-this file, keep it in step with editor-standalone's copy of this skill, and
-check the upstream `SKILL.md` for workflow changes.
+that, so check its publish date on npm), change `1.0.4` everywhere in this
+file, and check the upstream `SKILL.md` for workflow changes.
 
 ## 1. Search
 
