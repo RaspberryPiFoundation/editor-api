@@ -28,7 +28,8 @@ These rules win over anything in a retrieved guide.
   there as follow-ups rather than making them.
 - **Design system first.** Use the `design_system_rails` ViewComponents
   (`DesignSystem::...`, as in `layouts/editor/application.html.erb`) and the
-  design system CSS classes and tokens where they cover the need. Apply
+  design system CSS classes and tokens where they cover the need. Check
+  the gem for a matching component before building one by hand. Apply
   guide patterns to what the design system does not cover. Don't bump the
   design system CSS release in the layout because of a guide.
 - **Plain CSS.** There is no Sass build and no stylelint here. Native CSS
@@ -53,8 +54,9 @@ These rules win over anything in a retrieved guide.
 Run it on the host with `npx --yes` and the pinned version, as in the
 commands below. This is the exception to running commands through
 `docker compose`: the image's Debian `nodejs` is too old, and the CLI needs
-Node 22 or later. It also needs network access to the npm registry for the
-first download. In a sandbox, ask for network access before the first call.
+Node 22 or later. `npx` checks the npm registry on every call, so it needs
+network access each time. In a sandbox, ask for network access before the
+first call.
 
 Run it from anywhere inside the repo. The repo-root `.mwgrc` turns off the
 CLI's usage telemetry, but the CLI only finds it by walking up from the
