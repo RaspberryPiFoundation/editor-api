@@ -21,10 +21,11 @@ These rules win over anything in a retrieved guide.
 
 - **Migration parity first.** The site is being ported from
   `editor-standalone` (`apps/editor/src` and `src/`), and
-  `engines/editor/README.md` says to keep behaviour, HTML and CSS the same.
-  When porting a page, match the source. Don't use a guide to change it in
-  the same PR; list the modernisations a guide suggests in the PR
-  description as follow-ups.
+  `engines/editor/README.md` says to keep behaviour, HTML and CSS the same
+  unless there is a reason to change them. When porting a page, match the
+  source. Fix accessibility or correctness bugs a guide shows up, and say
+  so in the PR description; list other modernisations a guide suggests
+  there as follow-ups rather than making them.
 - **Design system first.** Use the `design_system_rails` ViewComponents
   (`DesignSystem::...`, as in `layouts/editor/application.html.erb`) and the
   design system CSS classes and tokens where they cover the need. Apply
@@ -58,7 +59,7 @@ first download. In a sandbox, ask for network access before the first call.
 Run it from anywhere inside the repo. The repo-root `.mwgrc` turns off the
 CLI's usage telemetry, but the CLI only finds it by walking up from the
 current directory. Don't edit or remove `.mwgrc`, and don't run the CLI's
-`set-*`, `install` or `update` commands.
+`set-*`, `install`, `update` or `uninstall` commands.
 
 When the CLI's output suggests a command, such as the `retrieveCommand` in
 `legacy-scan` results, run it in the pinned `npx --yes` form instead.
