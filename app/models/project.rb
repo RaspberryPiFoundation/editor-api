@@ -40,7 +40,7 @@ class Project < ApplicationRecord
   validate :identifier_cannot_be_taken_by_another_user
   validates :locale, presence: true, unless: :user_id
   validate :user_has_a_role_within_the_school
-  validate :user_can_own_class_project
+  validate :user_can_own_class_project, if: :class_project_ownership_changed?
   validate :project_with_instructions_must_belong_to_school
   validate :project_with_school_id_has_school_project
   validate :school_project_school_matches_project_school
@@ -151,6 +151,10 @@ class Project < ApplicationRecord
 
     msg = "'#{user_id}' does not have any roles for for organisation '#{school_id}'"
     errors.add(:user, msg)
+  end
+
+  def class_project_ownership_changed?
+    new_record? || user_id_changed? || lesson_id_changed? || school_id_changed?
   end
 
   def user_can_own_class_project

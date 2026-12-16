@@ -212,6 +212,47 @@ RSpec.describe Project, :versioning do
         project.identifier = 'unique-student-identifier'
         expect(project).to be_valid
       end
+
+      context 'when the user is no longer a teacher of the class' do
+        let(:co_teacher) { create(:teacher, school:) }
+        let(:school_class) { create(:school_class, school:, teacher_ids: [teacher.id, co_teacher.id]) }
+        let(:class_membership_error) { a_string_including('is not a class member') }
+
+        before do
+          school_class.teachers.find_by!(teacher_id: teacher.id).destroy!
+          project.reload
+        end
+
+        it 'can still be renamed' do
+          project.name = 'Renamed'
+          expect(project).to be_valid
+        end
+
+        it 'is invalid when a new project is created for the removed user' do
+          new_project = build(:project, lesson:, school:, user_id: teacher.id, identifier: 'new-identifier')
+          new_project.validate
+          expect(new_project.errors[:user]).to include(class_membership_error)
+        end
+
+        it 'is invalid when moved to a lesson in a class the user is not in' do
+          other_class = create(:school_class, school:, teacher_ids: [co_teacher.id])
+          project.lesson = create(:lesson, school:, school_class: other_class, user_id: co_teacher.id)
+          project.validate
+          expect(project.errors[:user]).to include(class_membership_error)
+        end
+
+        it 'is invalid when the school changes' do
+          project.school = create(:school)
+          project.validate
+          expect(project.errors[:user]).to include(class_membership_error)
+        end
+
+        it 'is invalid when the user changes to a school teacher outside the class' do
+          project.user_id = create(:teacher, school:).id
+          project.validate
+          expect(project.errors[:user]).to include(class_membership_error)
+        end
+      end
     end
   end
 

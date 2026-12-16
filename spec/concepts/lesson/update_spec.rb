@@ -57,12 +57,88 @@ RSpec.describe Lesson::Update, type: :unit do
 
     it 'returns the error message in the operation response' do
       response = described_class.call(lesson:, lesson_params:)
-      expect(response[:error]).to include('Error updating lesson')
+      expect(response[:error]).to eq("Error updating lesson: Name can't be blank")
     end
 
     it 'sent the exception to Sentry' do
       described_class.call(lesson:, lesson_params:)
       expect(Sentry).to have_received(:capture_exception).with(kind_of(StandardError))
+    end
+  end
+
+  context 'when the lesson creator is no longer a teacher of the class' do
+    let(:school_class) { create(:school_class, school:, teacher_ids: [teacher.id]) }
+    let(:lesson) { create(:lesson, school_class:, name: 'Test Lesson', user_id: teacher.id) }
+
+    before do
+      school_class.teachers.find_by!(teacher_id: teacher.id).destroy!
+      lesson.reload
+    end
+
+    it 'renames the starter project' do
+      described_class.call(lesson:, lesson_params:)
+      expect(lesson.project.reload.name).to eq('New Name')
+    end
+  end
+
+  context 'when renaming a student copy fails' do
+    let(:school_class) { create(:school_class, school:, teacher_ids: [teacher.id]) }
+    let(:lesson) { create(:lesson, school_class:, name: 'Test Lesson', visibility: 'teachers', user_id: teacher.id) }
+    let(:lesson_params) { { name: 'New Name', visibility: 'students' } }
+
+    around do |example|
+      ClimateControl.modify(SALESFORCE_ENABLED: 'true') { example.run }
+    end
+
+    before do
+      student_project.update_column(:project_type, 'invalid') # rubocop:disable Rails/SkipsModelValidations
+      allow(Sentry).to receive(:capture_exception)
+      lesson.reload
+    end
+
+    it "returns the failing record's error" do
+      response = described_class.call(lesson:, lesson_params:)
+      expect(response[:error]).to eq('Error updating lesson: Project: Project type is not included in the list')
+    end
+
+    it 'saves nothing' do
+      described_class.call(lesson:, lesson_params:)
+      expect([lesson.reload.name, lesson.visibility, lesson.project.reload.name]).to eq(['Test Lesson', 'teachers', 'Test Lesson'])
+    end
+
+    it 'does not enqueue Salesforce::LessonSyncJob' do
+      expect { described_class.call(lesson:, lesson_params:) }
+        .not_to have_enqueued_job(Salesforce::LessonSyncJob)
+    end
+  end
+
+  context 'when an unexpected error occurs' do
+    before do
+      allow(Project).to receive(:where).and_call_original
+      allow(Project).to receive(:where).with(remixed_from_id: lesson.project.id)
+                                       .and_raise(ActiveRecord::StatementInvalid, 'PG::Error: secret details')
+      allow(Sentry).to receive(:capture_exception)
+    end
+
+    it 'does not return the raw exception message' do
+      response = described_class.call(lesson:, lesson_params:)
+      expect(response[:error]).to eq('Error updating lesson: an unexpected error occurred')
+    end
+  end
+
+  context 'when the lesson belongs to a class' do
+    let(:school_class) { create(:school_class, school:, teacher_ids: [teacher.id]) }
+    let(:lesson) { create(:lesson, school_class:, name: 'Test Lesson', user_id: teacher.id) }
+
+    around do |example|
+      ClimateControl.modify(SALESFORCE_ENABLED: 'true') { example.run }
+    end
+
+    before { lesson }
+
+    it 'enqueues Salesforce::LessonSyncJob when the update succeeds' do
+      expect { described_class.call(lesson:, lesson_params:) }
+        .to have_enqueued_job(Salesforce::LessonSyncJob)
     end
   end
 end
