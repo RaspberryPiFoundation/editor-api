@@ -43,10 +43,6 @@
     justify-content: start;
   }
 
-  :focus-visible {
-    border: none;
-  }
-
   img {
     inline-size: var(--space-3);
     block-size: auto;
