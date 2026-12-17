@@ -44,3 +44,7 @@ docker-compose.override.yml
 
 # Editor settings
 .idea/*
+
+# Local Claude Code state
+/.claude/settings.local.json
+/.claude/worktrees/
