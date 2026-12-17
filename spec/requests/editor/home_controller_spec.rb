@@ -16,6 +16,12 @@ RSpec.describe Editor::HomeController do
       expect(response.body).to include('<h1>Code Editor</h1>')
     end
 
+    it 'loads the Code Editor JavaScript' do
+      host! 'editor.example.com'
+      get '/en'
+      expect(response.body).to include('import "editor/application"')
+    end
+
     it 'redirects / to the English homepage' do
       host! 'editor.example.com'
       get '/'

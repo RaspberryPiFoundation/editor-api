@@ -52,6 +52,7 @@ gem 'ruby-vips'
 gem 'rubyzip'
 gem 'sentry-rails'
 gem 'statesman'
+gem 'stimulus-rails'
 
 group :development, :test do
   gem 'awesome_print'

@@ -724,6 +724,7 @@ DEPENDENCIES
   shoulda-matchers (~> 8.0)
   simplecov
   statesman
+  stimulus-rails
   webdrivers
   webmock
 
