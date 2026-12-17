@@ -25,6 +25,9 @@ where it is a client-side React app that talks to this repo's API.
 - Styles come from the [`design_system_rails`](https://github.com/RaspberryPiFoundation/design-system/tree/main/gems/rails)
   gem plus the engine's CSS in `app/assets/stylesheets/editor/`. That CSS is
   converted from `editor-standalone`'s SCSS so that no Sass build is needed.
+  Each BEM block has its own file named after the block (e.g. `.back-button` is in
+  `back-button.css`), so that components can be shared between pages. Add new
+  files to the `stylesheet_link_tag` in the editor layout.
 - Specs live in the main suite under `spec/requests/editor/`.
 - To run it locally, set the variables in `.env.example` and open <http://editor.localhost:3009>.
 
