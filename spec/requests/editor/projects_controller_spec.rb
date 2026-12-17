@@ -27,6 +27,28 @@ RSpec.describe Editor::ProjectsController do
       expect(response.body).to include('No projects created yet')
     end
 
+    it 'shows the 8 most recently edited projects with a link to load more' do
+      create(:project, user_id: user.id, name: 'Oldest project', updated_at: 1.day.ago)
+      create_list(:project, 8, user_id: user.id)
+      sign_in(user)
+
+      get '/en/projects'
+
+      expect(response.body).to include('href="/en/projects?page=2"')
+      expect(response.body).not_to include('Oldest project')
+    end
+
+    it 'appends the next page of projects with a Turbo Stream' do
+      create(:project, user_id: user.id, name: 'Oldest project', updated_at: 1.day.ago)
+      create_list(:project, 8, user_id: user.id)
+      sign_in(user)
+
+      get '/en/projects', params: { page: 2 }, headers: { Accept: 'text/vnd.turbo-stream.html' }
+
+      expect(response.body).to include('<turbo-stream action="append" target="projects">', 'Oldest project')
+      expect(response.body).not_to include('page=3')
+    end
+
     it 'redirects logged out users to the homepage' do
       get '/en/projects'
 

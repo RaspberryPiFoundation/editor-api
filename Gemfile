@@ -53,6 +53,7 @@ gem 'rubyzip'
 gem 'sentry-rails'
 gem 'statesman'
 gem 'stimulus-rails'
+gem 'turbo-rails'
 
 group :development, :test do
   gem 'awesome_print'

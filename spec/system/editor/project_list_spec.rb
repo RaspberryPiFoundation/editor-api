@@ -1,0 +1,23 @@
+# frozen_string_literal: true
+
+require 'rails_helper'
+
+RSpec.describe 'Code Editor project list', :js do
+  let(:user) { build(:user) }
+
+  before do
+    stub_sign_in(user)
+  end
+
+  it 'loads more projects' do
+    create(:project, user_id: user.id, name: 'Oldest project', updated_at: 1.day.ago)
+    create_list(:project, 8, user_id: user.id)
+
+    visit "#{ENV.fetch('EDITOR_HOST_URL')}/en/projects"
+    expect(page).to have_css('.editor-project-list__item', count: 8)
+    click_on 'Load more projects'
+
+    expect(page).to have_text('Oldest project')
+    expect(page).to have_no_text('Load more projects')
+  end
+end
