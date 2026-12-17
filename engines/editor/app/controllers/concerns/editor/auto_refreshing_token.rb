@@ -17,7 +17,8 @@ module Editor
       return if Time.current.to_i + REFRESH_WINDOW_IN_SECONDS <= current_user.expires_at.to_i
 
       self.current_user = TokenRefresher.call(current_user)
-    rescue OAuth2::Error
+    rescue OAuth2::Error => e
+      Sentry.capture_exception(e) unless e.code == 'invalid_grant'
       reset_session
     end
   end

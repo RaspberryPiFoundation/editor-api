@@ -39,4 +39,26 @@ RSpec.describe Editor::AutoRefreshingToken do
 
     expect(response.body).to include('logged-in="false"')
   end
+
+  it 'reports refresh errors other than invalid grant to Sentry' do
+    allow(Sentry).to receive(:capture_exception)
+    stub_request(:post, token_endpoint).to_return(
+      status: 401, headers: { 'Content-Type' => 'application/json' }, body: { error: 'invalid_client' }.to_json
+    )
+
+    get '/'
+
+    expect(Sentry).to have_received(:capture_exception).with(an_instance_of(OAuth2::Error))
+  end
+
+  it 'does not report invalid grant errors to Sentry' do
+    allow(Sentry).to receive(:capture_exception)
+    stub_request(:post, token_endpoint).to_return(
+      status: 400, headers: { 'Content-Type' => 'application/json' }, body: { error: 'invalid_grant' }.to_json
+    )
+
+    get '/'
+
+    expect(Sentry).not_to have_received(:capture_exception)
+  end
 end
