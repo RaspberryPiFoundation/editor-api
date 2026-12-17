@@ -4,10 +4,12 @@ require 'project_loader'
 
 module Editor
   class ProjectsController < ApplicationController
+    PAGE_SIZE = 8
+
     before_action :require_user, only: :index
 
     def index
-      @projects = personal_projects
+      @projects = personal_projects.page(params[:page]).per(PAGE_SIZE).without_count
     end
 
     def show

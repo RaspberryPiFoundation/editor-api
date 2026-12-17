@@ -39,6 +39,8 @@ en:
         new_project: Create a new project
         text: Select a project to continue coding, view, or edit it.
         title: Your projects
+      pagination:
+        more: Load more projects
       project:
         delete: Delete
         delete_label: Delete project

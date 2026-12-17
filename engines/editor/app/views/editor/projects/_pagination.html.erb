@@ -1,0 +1,7 @@
+<div class="editor-project-list-pagination" id="projects_pagination">
+  <div class="editor-project-pagination__buttons">
+    <% if projects.next_page %>
+      <%= rpf_button text: t('.more'), modifiers: [:primary], href: projects_path(page: projects.next_page), title: t('.more'), data: { turbo: true, turbo_stream: true } %>
+    <% end %>
+  </div>
+</div>
