@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="<%= I18n.locale %>">
+<html lang="<%= current_locale %>">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -9,13 +9,15 @@
     <%= favicon_link_tag 'editor/favicon.ico' %>
     <%= render DesignSystem::Meta::GoogleTagManagerComponent.new(gtm_container_id: ENV.fetch('EDITOR_GOOGLE_TAG_MANAGER_ID', nil)) %>
     <%= render 'editor/shared/plausible' %>
+    <%= javascript_importmap_tags 'editor/application' %>
     <script src="https://apis.google.com/js/api.js" defer></script>
     <script type="module" src="https://static.raspberrypi.org/js/global-nav-web-component/releases/v1.8.9/rpf-global-nav.esm.js"></script>
     <title>Code Editor | Raspberry Pi</title>
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
+    <%= render DesignSystem::Meta::GoogleFontsComponent.new(fonts: :default) %>
     <%= stylesheet_link_tag design_system_stylesheet_url(release_path: 'releases/v2.5.1') %>
-    <%= stylesheet_link_tag 'editor/index', 'editor/app', 'editor/footer' %>
+    <%= stylesheet_link_tag 'editor/application' %>
   </head>
   <body>
     <div id="root">

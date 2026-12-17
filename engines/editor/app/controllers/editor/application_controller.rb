@@ -6,5 +6,12 @@ module Editor
     include Editor::AutoRefreshingToken
 
     helper DesignSystem::StylesheetUrlHelper
+    helper_method :current_locale
+
+    private
+
+    def current_locale
+      params.fetch(:locale, 'en')
+    end
   end
 end

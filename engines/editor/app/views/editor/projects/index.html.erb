@@ -1,0 +1,25 @@
+<main class="project-index">
+  <header class="editor-project-header">
+    <div class="editor-project-header__inner">
+      <%= rpf_button text: t('.home'), icon: 'chevron_left', href: home_path, modifiers: [:primary], class: 'back-button' %>
+      <div class="editor-project-header__content">
+        <h1 class="editor-project-header__title"><%= t('.title') %></h1>
+        <h3><%= t('.text') %></h3>
+      </div>
+      <div class="editor-project-header__action">
+        <%= rpf_button text: t('.new_project'), type: :button, icon: 'add', icon_position: :right, modifiers: [:primary] %>
+      </div>
+    </div>
+  </header>
+  <div class="editor-project-list">
+    <div class="editor-project-list__container">
+      <% if @projects.any? %>
+        <%= render partial: 'project', collection: @projects %>
+      <% else %>
+        <div class="editor-project-list__empty">
+          <p><%= t('.empty') %></p>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</main>

@@ -25,7 +25,7 @@ RSpec.describe Editor::AutoRefreshingToken do
         body: { access_token: 'new-token', refresh_token: 'new-refresh-token', expires_in: 3600 }.to_json
       )
 
-    get '/'
+    get '/en'
 
     expect(session[:current_user]).to include('token' => 'new-token', 'refresh_token' => 'new-refresh-token')
   end
@@ -35,7 +35,7 @@ RSpec.describe Editor::AutoRefreshingToken do
       status: 400, headers: { 'Content-Type' => 'application/json' }, body: { error: 'invalid_grant' }.to_json
     )
 
-    get '/'
+    get '/en'
 
     expect(response.body).to include('logged-in="false"')
   end
@@ -46,7 +46,7 @@ RSpec.describe Editor::AutoRefreshingToken do
       status: 401, headers: { 'Content-Type' => 'application/json' }, body: { error: 'invalid_client' }.to_json
     )
 
-    get '/'
+    get '/en'
 
     expect(Sentry).to have_received(:capture_exception).with(an_instance_of(OAuth2::Error))
   end
@@ -57,7 +57,7 @@ RSpec.describe Editor::AutoRefreshingToken do
       status: 400, headers: { 'Content-Type' => 'application/json' }, body: { error: 'invalid_grant' }.to_json
     )
 
-    get '/'
+    get '/en'
 
     expect(Sentry).not_to have_received(:capture_exception)
   end

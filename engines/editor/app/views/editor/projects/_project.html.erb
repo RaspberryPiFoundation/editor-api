@@ -1,0 +1,19 @@
+<div class="editor-project-list__item">
+  <div class="editor-project-list__info">
+    <a class="editor-project-list__title">
+      <%= image_tag project_type_illustration(project), class: 'editor-project-list__type', alt: '' %>
+      <div class="editor-project-list__copy">
+        <div class="editor-project-list__name"><%= project.name %></div>
+        <span class="editor-project-list__tag"><%= t(".types.#{project.project_type}") %></span>
+        <span class="editor-project-list__heading">
+          <%= t('.updated') %> <time datetime="<%= project.updated_at.iso8601 %>"><%= t('.time_ago', time: time_ago_in_words(project.updated_at)) %></time>
+        </span>
+      </div>
+    </a>
+  </div>
+  <div class="editor-project-list__actions">
+    <%= rpf_button text: t('.rename'), type: :button, icon: 'edit', modifiers: [:tertiary], title: t('.rename_label') %>
+    <%= rpf_button text: t('.delete'), type: :button, icon: 'delete', modifiers: [:tertiary], title: t('.delete_label') %>
+  </div>
+  <%= render 'actions_menu' %>
+</div>
