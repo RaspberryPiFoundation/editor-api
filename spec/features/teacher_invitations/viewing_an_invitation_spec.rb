@@ -71,6 +71,35 @@ RSpec.describe 'Viewing an invitations', type: :request do
         end
       end
 
+      context 'when the teacher was removed from the school after the invitation was sent' do
+        before do
+          Role.teacher.create!(user_id: user.id, school: invitation.school).archive!
+        end
+
+        it 'responds 410 Gone' do
+          get("/api/teacher_invitations/#{token}", headers:)
+          expect(response).to have_http_status(:gone)
+        end
+
+        it 'includes error message in response' do
+          get("/api/teacher_invitations/#{token}", headers:)
+
+          json = JSON.parse(response.body)
+          expect(json['error']).to eq('Invitation is no longer valid')
+        end
+      end
+
+      context 'when the teacher was removed from the school before the invitation was sent' do
+        before do
+          Role.teacher.create!(user_id: user.id, school: invitation.school, archived_at: 1.day.ago)
+        end
+
+        it 'responds 200 OK' do
+          get("/api/teacher_invitations/#{token}", headers:)
+          expect(response).to have_http_status(:ok)
+        end
+      end
+
       context 'when invitation token is valid' do
         it 'responds 200 OK' do
           get("/api/teacher_invitations/#{token}", headers:)

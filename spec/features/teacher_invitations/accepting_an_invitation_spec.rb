@@ -242,9 +242,9 @@ RSpec.describe 'Accepting an invitations', type: :request do
           role.archive!
         end
 
-        it 'responds 403 Forbidden' do
+        it 'responds 410 Gone' do
           put("/api/teacher_invitations/#{token}/accept", headers:)
-          expect(response).to have_http_status(:forbidden)
+          expect(response).to have_http_status(:gone)
         end
 
         it 'does not restore the teacher role' do
@@ -255,6 +255,41 @@ RSpec.describe 'Accepting an invitations', type: :request do
         it 'does not create a safeguarding flag for the user' do
           put("/api/teacher_invitations/#{token}/accept", headers:)
           expect(ProfileApiClient).not_to have_received(:create_safeguarding_flag)
+        end
+      end
+
+      context 'when the invitation was sent before the teacher was removed and never accepted' do
+        let!(:role) { Role.teacher.create!(user_id: user.id, school:) }
+
+        before { role.archive! }
+
+        it 'responds 410 Gone' do
+          put("/api/teacher_invitations/#{token}/accept", headers:)
+          expect(response).to have_http_status(:gone)
+        end
+
+        it 'does not restore the teacher role' do
+          put("/api/teacher_invitations/#{token}/accept", headers:)
+          expect(role.reload.archived_at).to be_present
+        end
+
+        it 'does not set the accepted_at timestamp on the invitation' do
+          put("/api/teacher_invitations/#{token}/accept", headers:)
+          expect(invitation.reload.accepted_at).to be_blank
+        end
+      end
+
+      context 'when the invitation was sent after the teacher was removed' do
+        let!(:role) { Role.teacher.create!(user_id: user.id, school:, archived_at: 1.day.ago) }
+
+        it 'responds 200 OK' do
+          put("/api/teacher_invitations/#{token}/accept", headers:)
+          expect(response).to have_http_status(:ok)
+        end
+
+        it 'restores the teacher role' do
+          put("/api/teacher_invitations/#{token}/accept", headers:)
+          expect(role.reload.archived_at).to be_nil
         end
       end
 
@@ -274,7 +309,7 @@ RSpec.describe 'Accepting an invitations', type: :request do
         end
 
         it 'makes the user active if they were previously archived' do
-          role.update!(archived_at: Time.current)
+          role.update!(archived_at: 1.day.ago)
 
           put("/api/teacher_invitations/#{token}/accept", headers:)
 

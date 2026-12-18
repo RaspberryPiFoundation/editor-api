@@ -8,6 +8,7 @@ module Api
     before_action :load_invitation
     before_action :ensure_invitation_email_matches_user_email
     before_action :authorize_invitation
+    before_action :ensure_invitation_not_cancelled
 
     def show
       render :show, formats: [:json], status: :ok
@@ -15,8 +16,6 @@ module Api
 
     def accept
       role = teacher_role
-      return render json: { error: 'Invitation has already been used' }, status: :forbidden if @invitation.accepted_at.present? && role.archived_at.present?
-
       role.archived_at = nil
       return render json: { error: role.errors }, status: :unprocessable_content unless role.valid?
 
@@ -48,6 +47,12 @@ module Api
 
     def authorize_invitation
       authorize! invitation_authorization_action, @invitation
+    end
+
+    def ensure_invitation_not_cancelled
+      return unless @invitation.cancelled_for?(current_user)
+
+      render json: { error: 'Invitation is no longer valid' }, status: :gone
     end
 
     def invitation_authorization_action
