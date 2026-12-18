@@ -27,6 +27,11 @@ docker compose run --rm api rails db:setup
 docker compose up
 ```
 
+## Local Identity
+- Identity (Hydra, Profile, UserInfo) is [Fake Identity](https://github.com/RaspberryPiFoundation/fake-identity) on `localhost:9010`. Check it with `curl localhost:9010/healthz`.
+- When running natively, append `/opt/fake-identity/examples/native/editor-api.env` to `.env` and remove `BYPASS_OAUTH`.
+- Mint a bearer token with `curl -X POST localhost:9010/admin/tokens -H 'Content-Type: application/json' -d '{"user_id":"<uuid>","client_id":"editor-app"}'` (or `student_id` instead of `user_id`). Users come from `/opt/fake-identity/seed.yaml`.
+
 ## Development
 - Use `docker compose` for all commands; project mounts into `editor-api:builder` with tmpfs for `tmp/`.
 
