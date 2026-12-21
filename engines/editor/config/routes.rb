@@ -9,5 +9,5 @@ Editor::Engine.routes.draw do
     resources :projects, only: :index
   end
 
-  root to: redirect('/en')
+  root to: redirect(path: '/en')
 end
