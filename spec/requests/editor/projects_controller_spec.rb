@@ -42,7 +42,8 @@ RSpec.describe Editor::ProjectsController do
       get '/fr-FR/projects/blank-python-starter'
 
       expect(response.body).to include(
-        '<editor-wc class="c-editor__wc" identifier="blank-python-starter" locale="fr-FR"',
+        '<editor-wc class="c-editor__wc" data-project-target="editor" identifier="blank-python-starter" locale="fr-FR"',
+        'data-controller="project" data-project-projects-path-value="/fr-FR/projects"',
         "src=\"#{ENV.fetch('EDITOR_WEB_COMPONENT_URL')}/web-component.js\""
       )
     end
