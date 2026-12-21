@@ -13,7 +13,11 @@ RSpec.describe Editor::HomeController do
     it 'shows the Code Editor homepage on the editor host' do
       host! 'editor.example.com'
       get '/en'
-      expect(response.body).to include('<h1>Code Editor</h1>')
+      expect(response.body).to include(
+        'Start coding, no setup required!',
+        'href="/en/projects/blank-python-starter"',
+        'href="/en/projects/blank-html-starter"'
+      )
     end
 
     it 'loads the Code Editor JavaScript' do
@@ -64,7 +68,7 @@ RSpec.describe Editor::HomeController do
     it 'does not serve the Code Editor homepage on other hosts' do
       host! 'editor-api.example.com'
       get '/en'
-      expect(response.body).not_to include('<h1>Code Editor</h1>')
+      expect(response.body).not_to include('Start coding, no setup required!')
     end
 
     it 'does not serve host app routes on the editor host' do

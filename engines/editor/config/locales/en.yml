@@ -9,6 +9,13 @@ en:
       privacy: Privacy
       safeguarding: Safeguarding
       terms_and_conditions: Terms & Conditions
+    home:
+      show:
+        choose_language: What do you want to code with?
+        html: HTML/CSS
+        python: Python
+        subtitle: Start coding, no setup required!
+        title: Code Editor
     projects:
       actions_menu:
         delete: Delete
