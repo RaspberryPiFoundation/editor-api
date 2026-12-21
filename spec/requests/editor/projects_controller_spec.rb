@@ -59,14 +59,19 @@ RSpec.describe Editor::ProjectsController do
       expect(token_cookie).to include('path=/en/projects/my-project', 'expires=', 'samesite=strict')
       expect(response.body).not_to include(access_token)
       expect(response.body).to include("auth_key=\"#{auth_key}\"", "const userId = \"#{user.id}\";")
+      expect(response.body).not_to include("action=\"#{rpi_auth_login_path}\"")
     end
 
-    it 'removes any access token from the web component for logged out users' do
+    it 'lets logged out users log in from the web component' do
       create(:project, identifier: 'blank-python-starter', user_id: nil, locale: 'en')
 
       get '/en/projects/blank-python-starter'
 
-      expect(response.body).to include('const userId = null;')
+      expect(response.body).to include(
+        'const userId = null;',
+        'editor-logIn@document->project#logIn',
+        "action=\"#{rpi_auth_login_path}\""
+      )
     end
 
     it "returns not found for projects the user can't see" do
