@@ -19,7 +19,7 @@
     </div>
   </div>
   <div class="information-cards">
-    <div class="information-card information-card--decorative">
+    <div class="information-card information-card--decorative <%= 'information-card--left' unless current_user %>">
       <div class="information-card__content">
         <h2 class="information-card__title"><%= t('.where_to_start') %></h2>
         <p class="information-card__copy">
@@ -32,5 +32,20 @@
         </p>
       </div>
     </div>
+    <% unless current_user %>
+      <div class="information-card information-card--right">
+        <div class="information-card__content">
+          <h2 class="information-card__title"><%= t('.ready_to_continue') %></h2>
+          <h3 class="information-card__subtitle"><%= t('.continue_your_projects') %></h3>
+          <%= button_to t('.login_to_code_editor'), main_app.rpi_auth_login_path,
+                        params: { returnTo: projects_path }, class: 'landing-page__text-link' %>
+          <h3 class="information-card__subtitle"><%= t('.using_code_classroom') %></h3>
+          <div class="information-card__buttons">
+            <%= link_to t('.login_as_a_student'), code_classroom_login_url(:student), class: 'landing-page__text-link' %>
+            <%= link_to t('.login_as_a_teacher'), code_classroom_login_url(:full), class: 'landing-page__text-link' %>
+          </div>
+        </div>
+      </div>
+    <% end %>
   </div>
 </main>

@@ -72,3 +72,18 @@
     flex-direction: row;
   }
 }
+
+.landing-page__text-link {
+  font-size: var(--font-size-1);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-1-5);
+  font-family: inherit;
+  color: var(--editor-color-action);
+  text-decoration: underline;
+  border: none;
+
+  &:focus-visible {
+    outline: 3px solid var(--editor-color-action);
+    outline-offset: 3px;
+  }
+}
