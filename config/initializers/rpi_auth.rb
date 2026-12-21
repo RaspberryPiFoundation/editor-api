@@ -11,8 +11,13 @@ RpiAuth.configure do |config|
     site_auth_setup.call(env['omniauth.strategy'].options)
   }
   config.success_redirect = lambda {
-    admin_on_admin_host = current_user&.admin? && Editor::NonEditorHostConstraint.matches?(request)
-    admin_on_admin_host ? main_app.admin_root_path : main_app.root_path
+    if Editor::HostConstraint.matches?(request)
+      ensure_relative_url(request.env['omniauth.origin'])
+    elsif current_user&.admin?
+      main_app.admin_root_path
+    else
+      main_app.root_path
+    end
   }
   config.bypass_auth = ENV['BYPASS_OAUTH'].present?
 end
