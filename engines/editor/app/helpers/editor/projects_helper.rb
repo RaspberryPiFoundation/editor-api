@@ -16,7 +16,7 @@ module Editor
     end
 
     def editor_web_component_url
-      ENV.fetch('EDITOR_WEB_COMPONENT_URL')
+      WebComponentUrl.current
     end
 
     def editor_web_component_options
