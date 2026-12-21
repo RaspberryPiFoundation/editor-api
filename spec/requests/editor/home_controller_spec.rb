@@ -20,6 +20,15 @@ RSpec.describe Editor::HomeController do
       )
     end
 
+    it 'links to the Projects site pathways in the matching locale' do
+      host! 'editor.example.com'
+      get '/en-US'
+      expect(response.body).to include(
+        'href="https://projects.raspberrypi.org/en/pathways/python-intro"',
+        'href="https://projects.raspberrypi.org/en/pathways/web-intro"'
+      )
+    end
+
     it 'loads the Code Editor JavaScript' do
       host! 'editor.example.com'
       get '/en'

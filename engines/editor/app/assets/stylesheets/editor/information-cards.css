@@ -1,0 +1,12 @@
+.information-cards {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  border-radius: var(--space-3);
+
+  @media screen and (min-width: 588px) {
+    flex-direction: row;
+    gap: 0;
+    box-shadow: 0px 12px 24px 0px rgba(0, 0, 0, 0.04);
+  }
+}

@@ -1,0 +1,40 @@
+.information-card {
+  border: 1px solid var(--rpf-grey-150);
+  border-radius: var(--space-3);
+  padding-inline: var(--space-4) var(--space-3);
+  padding-block-end: var(--space-3);
+  background-color: var(--rpf-white);
+
+  @media screen and (max-width: 587px) {
+    box-shadow: 0px 12px 24px 0px rgba(0, 0, 0, 0.04);
+  }
+}
+
+.information-card--decorative {
+  background-image: url("landing-page.svg");
+  background-repeat: no-repeat;
+  background-position: bottom left;
+  padding-block-end: 100px;
+}
+
+
+
+.information-card__title {
+  font-size: var(--font-size-2);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-2);
+}
+
+
+.information-card__copy {
+  font-size: var(--font-size-1);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-1-5);
+  max-inline-size: 50ch;
+
+  a {
+    font-weight: var(--font-weight-bold);
+    color: var(--editor-color-action);
+  }
+}
+
