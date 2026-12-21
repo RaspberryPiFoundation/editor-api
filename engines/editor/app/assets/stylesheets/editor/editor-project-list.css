@@ -91,6 +91,7 @@
 
 .editor-project-list__info {
   align-items: center;
+  min-inline-size: 0;
 }
 
 .editor-project-list__title {
@@ -116,9 +117,14 @@
   padding-inline-end: var(--space-3);
 }
 
+.editor-project-list__copy {
+  min-inline-size: 0;
+}
+
 .editor-project-list__name {
   overflow: hidden;
   text-overflow: ellipsis;
+  white-space: nowrap;
   font-weight: var(--font-weight-bold);
 }
 
