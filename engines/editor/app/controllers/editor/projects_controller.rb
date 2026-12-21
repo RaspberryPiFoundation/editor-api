@@ -1,11 +1,18 @@
 # frozen_string_literal: true
 
+require 'project_loader'
+
 module Editor
   class ProjectsController < ApplicationController
-    before_action :require_user
+    before_action :require_user, only: :index
 
     def index
       @projects = personal_projects
+    end
+
+    def show
+      @project = ProjectLoader.new(params[:identifier], [current_locale]).load
+      raise ActiveRecord::RecordNotFound unless @project && can?(:show, @project)
     end
 
     private

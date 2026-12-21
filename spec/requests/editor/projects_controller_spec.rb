@@ -32,4 +32,41 @@ RSpec.describe Editor::ProjectsController do
       expect(response).to redirect_to('/en')
     end
   end
+
+  describe 'GET /:locale/projects/:identifier' do
+    it 'shows the project in the editor web component' do
+      create(:project, identifier: 'blank-python-starter', user_id: nil, locale: 'en')
+
+      get '/fr-FR/projects/blank-python-starter'
+
+      expect(response.body).to include(
+        '<editor-wc class="c-editor__wc" identifier="blank-python-starter" locale="fr-FR"',
+        "src=\"#{ENV.fetch('EDITOR_WEB_COMPONENT_URL')}/web-component.js\""
+      )
+    end
+
+    it "shows the user's own projects" do
+      create(:project, identifier: 'my-project', user_id: user.id, locale: 'en')
+      sign_in(user)
+
+      get '/en/projects/my-project'
+
+      expect(response).to have_http_status(:ok)
+    end
+
+    it "returns not found for projects the user can't see" do
+      create(:project, identifier: 'someone-elses-project', locale: 'en')
+      sign_in(user)
+
+      get '/en/projects/someone-elses-project'
+
+      expect(response).to have_http_status(:not_found)
+    end
+
+    it "returns not found for projects that don't exist" do
+      get '/en/projects/missing-project'
+
+      expect(response).to have_http_status(:not_found)
+    end
+  end
 end

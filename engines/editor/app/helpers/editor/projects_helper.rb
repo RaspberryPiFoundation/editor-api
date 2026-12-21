@@ -8,8 +8,31 @@ module Editor
       Project::Types::CODE_EDITOR_SCRATCH => 'editor/blocks-editor-illustration.svg'
     }.freeze
 
+    FEEDBACK_FORM_URL = 'https://form.raspberrypi.org/f/code-editor-feedback'
+    SIDEBAR_PANELS = %w[projects file images settings info].freeze
+
     def project_type_illustration(project)
       PROJECT_TYPE_ILLUSTRATIONS.fetch(project.project_type)
+    end
+
+    def editor_web_component_url
+      ENV.fetch('EDITOR_WEB_COMPONENT_URL')
+    end
+
+    def editor_web_component_options
+      {
+        load_remix_disabled: true,
+        with_projectbar: true,
+        project_name_editable: true,
+        with_sidebar: true,
+        sidebar_options: SIDEBAR_PANELS.to_json,
+        output_split_view: true,
+        react_app_api_endpoint: ENV.fetch('HOST_URL'),
+        scratch_api_endpoint: ENV.fetch('HOST_URL'),
+        load_cache: true,
+        feedback_form_url: FEEDBACK_FORM_URL,
+        offline_enabled: 'false'
+      }
     end
   end
 end

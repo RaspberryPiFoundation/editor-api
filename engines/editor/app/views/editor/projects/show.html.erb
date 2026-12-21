@@ -1,0 +1,13 @@
+<% content_for :hide_footer, 'true' %>
+<% content_for :head do %>
+  <script src="<%= editor_web_component_url %>/web-component.js" crossorigin></script>
+<% end %>
+<div class="proj">
+  <div class="proj-container">
+    <div class="project-wrapper">
+      <div class="c-editor">
+        <%= content_tag 'editor-wc', '', class: 'c-editor__wc', identifier: @project.identifier, locale: current_locale, **editor_web_component_options %>
+      </div>
+    </div>
+  </div>
+</div>
