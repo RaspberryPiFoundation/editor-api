@@ -28,6 +28,12 @@ RSpec.describe Editor::HomeController do
       expect(response).to redirect_to('/en')
     end
 
+    it 'keeps the query string when redirecting / to the English homepage' do
+      host! 'editor.example.com'
+      get '/?project=abc&page=2'
+      expect(response).to redirect_to('http://editor.example.com/en?page=2&project=abc')
+    end
+
     it 'renders the page in the locale from the path' do
       host! 'editor.example.com'
       get '/fr-FR'
