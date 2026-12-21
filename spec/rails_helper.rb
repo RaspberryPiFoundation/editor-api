@@ -72,6 +72,10 @@ RSpec.configure do |config|
     metadata[:type] = :graphql_query
   end
 
+  config.define_derived_metadata(file_path: %r{/spec/requests/editor/}) do |metadata|
+    metadata[:editor_host] = true
+  end
+
   # Salesforce integration specs require the Heroku Connect service (i.e. SALESFORCE_CONNECT_DB
   # must be set). Skip them automatically when running locally without the service.
   config.filter_run_excluding requires_salesforce_db: true unless ENV.key?('SALESFORCE_CONNECT_DB')
@@ -93,6 +97,7 @@ RSpec.configure do |config|
 
   config.include SignInStubs, type: :request
   config.include SignInStubs, type: :system
+  config.include_context 'with requests to the Code Editor host', :editor_host
 
   if Bullet.enable?
     config.before { Bullet.start_request }

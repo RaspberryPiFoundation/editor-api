@@ -3,17 +3,7 @@
 require 'rails_helper'
 
 RSpec.describe Editor::ProjectsController do
-  around do |example|
-    ClimateControl.modify(EDITOR_HOST_URL: 'https://editor.example.com', EDITOR_HYDRA_CLIENT_ID: 'editor-app') do
-      example.run
-    end
-  end
-
   let(:user) { build(:user) }
-
-  before do
-    host! 'editor.example.com'
-  end
 
   describe 'GET /:locale/projects' do
     it "lists the user's personal projects" do
