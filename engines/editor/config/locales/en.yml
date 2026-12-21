@@ -13,14 +13,20 @@ en:
       show:
         also_discover_html: Teachers can also discover %{experience_cs}, a Scratch-based curriculum with step-by-step projects for the classroom.
         choose_language: What do you want to code with?
+        continue_your_projects: Continue your projects
         experience_cs: Experience CS
         follow_a_path_html: Explore the %{python} or %{html} on our Projects site for guided learning.
         html: HTML/CSS
+        login_as_a_student: Log in as a student
+        login_as_a_teacher: Log in as a teacher
+        login_to_code_editor: Log in to Code Editor
         project_html: Web path
         project_python: Python path
         python: Python
+        ready_to_continue: Ready to continue?
         subtitle: Start coding, no setup required!
         title: Code Editor
+        using_code_classroom: Using Code Classroom?
         where_to_start: Not sure where to start?
     projects:
       actions_menu:

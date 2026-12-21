@@ -5,7 +5,11 @@ require 'rails_helper'
 RSpec.describe Editor::HomeController do
   describe 'GET /:locale' do
     around do |example|
-      ClimateControl.modify(EDITOR_HOST_URL: 'https://editor.example.com', EDITOR_HYDRA_CLIENT_ID: 'editor-app') do
+      ClimateControl.modify(
+        EDITOR_HOST_URL: 'https://editor.example.com',
+        EDITOR_HYDRA_CLIENT_ID: 'editor-app',
+        EDITOR_PUBLIC_URL: 'https://classroom.example.com'
+      ) do
         example.run
       end
     end
@@ -27,6 +31,24 @@ RSpec.describe Editor::HomeController do
         'href="https://projects.raspberrypi.org/en/pathways/python-intro"',
         'href="https://projects.raspberrypi.org/en/pathways/web-intro"'
       )
+    end
+
+    it 'lets logged out users log in to the Code Editor or Code Classroom' do
+      host! 'editor.example.com'
+      get '/fr-FR'
+      expect(response.body).to include(
+        'action="/auth/rpi"',
+        'name="returnTo" value="/fr-FR/projects"',
+        'href="https://classroom.example.com/auth/user_login/student"',
+        'href="https://classroom.example.com/auth/user_login/full"'
+      )
+    end
+
+    it 'does not show logged in users how to log in' do
+      host! 'editor.example.com'
+      sign_in(build(:user))
+      get '/en'
+      expect(response.body).not_to include('Ready to continue?')
     end
 
     it 'loads the Code Editor JavaScript' do
