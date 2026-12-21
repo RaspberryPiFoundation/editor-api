@@ -1,1 +1,21 @@
-<h1>Code Editor</h1>
+<main class="landing-page">
+  <div class="landing-page__projects">
+    <div class="landing-page__title-wrapper">
+      <h1 class="landing-page__title"><%= t('.title') %></h1>
+      <h2 class="landing-page__subtitle"><%= t('.subtitle') %></h2>
+    </div>
+    <div class="landing-page__action-wrapper">
+      <h3 class="landing-page__choose-text"><%= t('.choose_language') %></h3>
+      <div class="landing-page__buttons">
+        <%= render DesignSystem::ButtonComponent.new(href: "/#{current_locale}/projects/blank-python-starter", modifiers: [:primary]) do %>
+          <span class="rpf-button__icon" aria-hidden="true"><%= render 'python_icon' %></span>
+          <%= t('.python') %>
+        <% end %>
+        <%= render DesignSystem::ButtonComponent.new(href: "/#{current_locale}/projects/blank-html-starter", modifiers: [:primary]) do %>
+          <span class="rpf-button__icon" aria-hidden="true"><%= render 'html_icon' %></span>
+          <%= t('.html') %>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</main>
