@@ -37,8 +37,14 @@ module Editor
         scratch_api_endpoint: ENV.fetch('HOST_URL'),
         load_cache: true,
         feedback_form_url: FEEDBACK_FORM_URL,
-        offline_enabled: 'false'
+        offline_enabled: 'false',
+        friendly_errors_enabled: feature_enabled?(:friendly_errors),
+        ai_errors_enabled: feature_enabled?(:ai_friendly_errors)
       }
+    end
+
+    def feature_enabled?(feature)
+      FeatureFlagHelpers.enabled_for_user?(feature, current_user, current_user&.schools&.first)
     end
   end
 end

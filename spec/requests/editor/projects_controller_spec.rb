@@ -74,6 +74,15 @@ RSpec.describe Editor::ProjectsController do
       )
     end
 
+    it 'turns on the features enabled for the user' do
+      create(:project, identifier: 'blank-python-starter', user_id: nil, locale: 'en')
+      Flipper.enable(:friendly_errors)
+
+      get '/en/projects/blank-python-starter'
+
+      expect(response.body).to include('friendly_errors_enabled="true"', 'ai_errors_enabled="false"')
+    end
+
     it "uses the user's saved editor theme" do
       create(:project, identifier: 'blank-python-starter', user_id: nil, locale: 'en')
       cookies[:theme] = 'dark'
