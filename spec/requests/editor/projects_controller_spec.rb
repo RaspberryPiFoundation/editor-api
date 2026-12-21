@@ -34,6 +34,8 @@ RSpec.describe Editor::ProjectsController do
   end
 
   describe 'GET /:locale/projects/:identifier' do
+    let(:auth_key) { "oidc.user:#{RpiAuth.configuration.auth_url}:#{ENV.fetch('EDITOR_HYDRA_CLIENT_ID')}" }
+
     it 'shows the project in the editor web component' do
       create(:project, identifier: 'blank-python-starter', user_id: nil, locale: 'en')
 
@@ -45,13 +47,25 @@ RSpec.describe Editor::ProjectsController do
       )
     end
 
-    it "shows the user's own projects" do
+    it "hands the user's access token to the page in a short-lived cookie" do
       create(:project, identifier: 'my-project', user_id: user.id, locale: 'en')
       sign_in(user)
 
       get '/en/projects/my-project'
 
-      expect(response).to have_http_status(:ok)
+      token_cookie = Array(response.headers['Set-Cookie']).join("\n")[/^editor_access_token=.*$/]
+      access_token = CGI.unescape(token_cookie[/\Aeditor_access_token=([^;]+)/, 1])
+      expect(token_cookie).to include('path=/en/projects/my-project', 'expires=', 'samesite=strict')
+      expect(response.body).not_to include(access_token)
+      expect(response.body).to include("auth_key=\"#{auth_key}\"", "const userId = \"#{user.id}\";")
+    end
+
+    it 'removes any access token from the web component for logged out users' do
+      create(:project, identifier: 'blank-python-starter', user_id: nil, locale: 'en')
+
+      get '/en/projects/blank-python-starter'
+
+      expect(response.body).to include('const userId = null;')
     end
 
     it "returns not found for projects the user can't see" do

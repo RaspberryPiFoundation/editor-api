@@ -13,9 +13,21 @@ module Editor
     def show
       @project = ProjectLoader.new(params[:identifier], [current_locale]).load
       raise ActiveRecord::RecordNotFound unless @project && can?(:show, @project)
+
+      set_access_token_for_editor if current_user
     end
 
     private
+
+    def set_access_token_for_editor
+      cookies[ProjectsHelper::ACCESS_TOKEN_COOKIE] = {
+        value: current_user.token,
+        path: request.path,
+        expires: 1.minute,
+        same_site: :strict,
+        secure: request.ssl?
+      }
+    end
 
     def require_user
       redirect_to home_path unless current_user

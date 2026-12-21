@@ -8,6 +8,7 @@ module Editor
       Project::Types::CODE_EDITOR_SCRATCH => 'editor/blocks-editor-illustration.svg'
     }.freeze
 
+    ACCESS_TOKEN_COOKIE = 'editor_access_token'
     FEEDBACK_FORM_URL = 'https://form.raspberrypi.org/f/code-editor-feedback'
     SIDEBAR_PANELS = %w[projects file images settings info].freeze
 
@@ -19,8 +20,13 @@ module Editor
       WebComponentUrl.current
     end
 
+    def editor_web_component_auth_key
+      "oidc.user:#{RpiAuth.configuration.auth_url}:#{ENV.fetch('EDITOR_HYDRA_CLIENT_ID')}"
+    end
+
     def editor_web_component_options
       {
+        auth_key: editor_web_component_auth_key,
         load_remix_disabled: true,
         with_projectbar: true,
         project_name_editable: true,
