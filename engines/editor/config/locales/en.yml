@@ -11,11 +11,17 @@ en:
       terms_and_conditions: Terms & Conditions
     home:
       show:
+        also_discover_html: Teachers can also discover %{experience_cs}, a Scratch-based curriculum with step-by-step projects for the classroom.
         choose_language: What do you want to code with?
+        experience_cs: Experience CS
+        follow_a_path_html: Explore the %{python} or %{html} on our Projects site for guided learning.
         html: HTML/CSS
+        project_html: Web path
+        project_python: Python path
         python: Python
         subtitle: Start coding, no setup required!
         title: Code Editor
+        where_to_start: Not sure where to start?
     projects:
       actions_menu:
         delete: Delete

@@ -18,4 +18,19 @@
       </div>
     </div>
   </div>
+  <div class="information-cards">
+    <div class="information-card information-card--decorative">
+      <div class="information-card__content">
+        <h2 class="information-card__title"><%= t('.where_to_start') %></h2>
+        <p class="information-card__copy">
+          <%= t('.follow_a_path_html',
+                python: link_to(t('.project_python'), projects_site_pathway_url('python-intro')),
+                html: link_to(t('.project_html'), projects_site_pathway_url('web-intro'))) %>
+        </p>
+        <p class="information-card__copy">
+          <%= t('.also_discover_html', experience_cs: link_to(t('.experience_cs'), 'https://experience-cs.org')) %>
+        </p>
+      </div>
+    </div>
+  </div>
 </main>
