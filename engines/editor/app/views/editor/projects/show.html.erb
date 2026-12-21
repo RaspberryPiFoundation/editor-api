@@ -28,9 +28,9 @@
   <% end %>
   <div class="proj-container">
     <div class="project-wrapper">
-      <div class="c-editor">
+      <%= tag.div class: 'c-editor', data: editor_events_data do %>
         <%= content_tag 'editor-wc', '', class: 'c-editor__wc', data: { project_target: 'editor' }, identifier: @project.identifier, locale: current_locale, **editor_web_component_options %>
-      </div>
+      <% end %>
     </div>
   </div>
 </div>

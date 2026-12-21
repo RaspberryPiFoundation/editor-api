@@ -43,6 +43,16 @@ module Editor
       }
     end
 
+    def editor_events_data
+      return unless current_user
+
+      {
+        controller: 'events',
+        events_api_url_value: ENV.fetch('HOST_URL'),
+        events_auth_key_value: editor_web_component_auth_key
+      }
+    end
+
     def feature_enabled?(feature)
       FeatureFlagHelpers.enabled_for_user?(feature, current_user, current_user&.schools&.first)
     end

@@ -60,6 +60,7 @@ RSpec.describe Editor::ProjectsController do
       expect(response.body).not_to include(access_token)
       expect(response.body).to include("auth_key=\"#{auth_key}\"", "const userId = \"#{user.id}\";")
       expect(response.body).not_to include("action=\"#{rpi_auth_login_path}\"")
+      expect(response.body).to include('data-controller="events"')
     end
 
     it 'lets logged out users log in from the web component' do
@@ -72,6 +73,7 @@ RSpec.describe Editor::ProjectsController do
         'editor-logIn@document->project#logIn',
         "action=\"#{rpi_auth_login_path}\""
       )
+      expect(response.body).not_to include('data-controller="events"')
     end
 
     it 'turns on the features enabled for the user' do
