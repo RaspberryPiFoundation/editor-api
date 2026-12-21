@@ -22,7 +22,7 @@
   </head>
   <body>
     <div id="root">
-      <div id="app" class="--light app--editor">
+      <div id="app" class="--<%= app_theme %> app--editor"<% if themed? %> data-controller="theme" data-theme-saved-value="<%= saved_theme %>" data-action="editor-settingsUpdated@document->theme#update"<% end %>>
         <%= render 'editor/shared/global_nav' %>
         <%= yield %>
         <%= render 'editor/shared/footer' unless content_for?(:hide_footer) %>

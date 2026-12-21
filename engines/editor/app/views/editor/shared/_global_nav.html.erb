@@ -1,7 +1,8 @@
 <rpf-global-nav
   locale="<%= current_locale %>"
   locales="<%= Editor::LOCALES.to_h { |locale, text| [locale, { url: home_path(locale:), text: }] }.to_json %>"
-  theme="light"
+  theme="<%= app_theme %>"
+  data-theme-target="nav"
   logged-in="<%= current_user.present? %>"
   log-in-path="<%= main_app.rpi_auth_login_path %>"
   log-in-token="<%= form_authenticity_token %>"

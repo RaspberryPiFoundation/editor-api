@@ -19,6 +19,10 @@ module Editor
 
     private
 
+    def themed?
+      action_name == 'show'
+    end
+
     def set_access_token_for_editor
       cookies[ProjectsHelper::ACCESS_TOKEN_COOKIE] = {
         value: current_user.token,

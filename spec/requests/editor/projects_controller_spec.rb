@@ -74,6 +74,18 @@ RSpec.describe Editor::ProjectsController do
       )
     end
 
+    it "uses the user's saved editor theme" do
+      create(:project, identifier: 'blank-python-starter', user_id: nil, locale: 'en')
+      cookies[:theme] = 'dark'
+
+      get '/en/projects/blank-python-starter'
+
+      expect(response.body).to include(
+        '<div id="app" class="--dark app--editor" data-controller="theme" data-theme-saved-value="dark"',
+        'theme="dark"'
+      )
+    end
+
     it "returns not found for projects the user can't see" do
       create(:project, identifier: 'someone-elses-project', locale: 'en')
       sign_in(user)
