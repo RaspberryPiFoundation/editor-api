@@ -48,6 +48,10 @@ docker compose up
 - Permissions: `app/models/ability.rb`. Domain ops: `lib/concepts/**`. Models: `app/models/**`. GraphQL: `app/graphql/**`.
 - Code Editor site (served on `EDITOR_HOST_URL`, being migrated from `editor-standalone`): `engines/editor`. Read `engines/editor/README.md` first.
 
+## Skills
+- Create project skills in `.agents/skills/<skill-name>/SKILL.md`, the shared home every agent reads.
+- `.claude/skills` is a symlink to `.agents/skills` so Claude Code loads the same skills. Do not replace it with a real folder.
+
 ## Security
 - Never commit secrets (`.env`, `config/master.key`, API tokens, webhook secrets).
 - `.env.example` contains placeholder values only.

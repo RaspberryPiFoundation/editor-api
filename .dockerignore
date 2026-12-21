@@ -27,6 +27,11 @@ docker-compose.override.yml.example
 .rubocop_todo.yml
 .rubocop-https--*
 
+# Agent skills and config
+.agents
+.claude
+.mwgrc
+
 # Documentation
 *.md
 LICENSE
