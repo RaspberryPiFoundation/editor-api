@@ -7,7 +7,7 @@ RSpec.describe Editor::ProjectsController do
 
   describe 'GET /:locale/projects' do
     it "lists the user's personal projects" do
-      create(:project, user_id: user.id, name: 'My project', project_type: Project::Types::HTML)
+      create(:project, user_id: user.id, name: 'My project', identifier: 'my-project', project_type: Project::Types::HTML)
       create(:project, name: "Someone else's project")
       create(:project, user_id: user.id, name: 'Lesson project', lesson: create(:lesson))
       sign_in(user)
@@ -15,6 +15,7 @@ RSpec.describe Editor::ProjectsController do
       get '/en/projects'
 
       expect(response.body).to include('Your projects', 'My project', 'Web', 'Edited', 'Open project menu')
+      expect(response.body).to include('href="/en/projects/my-project"')
       expect(response.body).not_to include("Someone else's project", 'Lesson project')
     end
 
