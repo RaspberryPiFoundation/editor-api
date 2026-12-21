@@ -20,7 +20,7 @@
   <% end %>
   <script src="<%= editor_web_component_url %>/web-component.js" crossorigin></script>
 <% end %>
-<div class="proj" data-controller="project" data-project-projects-path-value="<%= projects_path %>" data-action="editor-projectIdentifierChanged@document->project#showRemix popstate@window->project#showProjectInUrl editor-navigateToProjectsPage@document->project#showProjects editor-logIn@document->project#logIn">
+<div class="proj" data-controller="project" data-project-projects-path-value="<%= projects_path %>" data-action="editor-projectIdentifierChanged@document->project#showRemix popstate@window->project#showProjectInUrl editor-navigateToProjectsPage@document->project#showProjects editor-logIn@document->project#logIn click@document->project#followLink">
   <% unless current_user %>
     <%= form_with url: main_app.rpi_auth_login_path, hidden: true, data: { project_target: 'logInForm' } do %>
       <%= hidden_field_tag :returnTo, nil, data: { project_target: 'returnTo' } %>

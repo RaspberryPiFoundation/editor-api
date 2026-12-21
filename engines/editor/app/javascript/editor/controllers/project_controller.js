@@ -1,5 +1,7 @@
 import { Controller } from "@hotwired/stimulus";
 
+const SAVE_TIMEOUT_MS = 10_000;
+
 export default class extends Controller {
   static targets = ["editor", "logInForm", "returnTo"];
   static values = { projectsPath: String };
@@ -21,8 +23,47 @@ export default class extends Controller {
     this.editorTarget.setAttribute("identifier", identifier);
   }
 
-  showProjects() {
+  async showProjects() {
+    await this.saveChanges();
     window.location.assign(this.projectsPathValue);
+  }
+
+  async followLink(event) {
+    const link = event
+      .composedPath()
+      .find((element) => element instanceof HTMLAnchorElement);
+    if (
+      !link ||
+      event.defaultPrevented ||
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey ||
+      link.target === "_blank" ||
+      link.origin !== window.location.origin ||
+      link.pathname === window.location.pathname ||
+      !this.editorTarget.shouldFlushBeforeNavigation
+    ) {
+      return;
+    }
+
+    event.preventDefault();
+    await this.saveChanges();
+    window.location.assign(link.href);
+  }
+
+  saveChanges() {
+    if (!this.editorTarget.shouldFlushBeforeNavigation) {
+      return Promise.resolve();
+    }
+
+    return Promise.race([
+      Promise.resolve()
+        .then(() => this.editorTarget.flushPendingAutoSave())
+        .catch(() => {}),
+      new Promise((resolve) => setTimeout(resolve, SAVE_TIMEOUT_MS)),
+    ]);
   }
 
   logIn() {
