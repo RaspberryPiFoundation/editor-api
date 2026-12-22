@@ -10,7 +10,7 @@
       </button>
     </li>
     <li role="none">
-      <button type="button" role="menuitem" class="btn context-menu__item" data-action="menu#close">
+      <button type="button" role="menuitem" class="btn context-menu__item" data-action="menu#close" commandfor="<%= dom_id(project, :delete_dialog) %>" command="show-modal">
         <%= image_tag 'editor/icons/delete.svg', alt: '' %>
         &nbsp;<%= t('.delete') %>
       </button>
