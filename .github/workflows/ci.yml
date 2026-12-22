@@ -84,7 +84,7 @@ jobs:
       EDITOR_HOST_URL: http://editor.example.com
       EDITOR_HYDRA_CLIENT_ID: editor-app
       EDITOR_PUBLIC_URL: http://classroom.example.com
-      EDITOR_WEB_COMPONENT_URL: http://editor-static.example.com
+      EDITOR_WEB_COMPONENT_URL: https://staging-editor-static.raspberrypi.org/branches/main
       SALESFORCE_CONNECT_HOST: 127.0.0.1
       SALESFORCE_CONNECT_PORT: '4101'
       SALESFORCE_CONNECT_USER: postgres
