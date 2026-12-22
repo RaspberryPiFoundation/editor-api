@@ -152,7 +152,8 @@ RSpec.configure do |config|
     server = page.server
     ClimateControl.modify(
       HOST_URL: "http://#{server.host}:#{server.port}",
-      EDITOR_HOST_URL: "http://editor.localhost:#{server.port}"
+      EDITOR_HOST_URL: "http://editor.localhost:#{server.port}",
+      EDITOR_WEB_COMPONENT_URL: ENV['TEST_EDITOR_WEB_COMPONENT_URL'].presence || ENV.fetch('EDITOR_WEB_COMPONENT_URL')
     ) { example.run }
   end
 end

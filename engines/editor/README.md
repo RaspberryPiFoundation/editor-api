@@ -29,7 +29,8 @@ where it is a client-side React app that talks to this repo's API.
   `back-button.css`), so that components can be shared between pages. Import new
   files in `editor/application.css`.
 - Specs live in the main suite under `spec/requests/editor/`, with browser specs in
-  `spec/system/editor/`.
+  `spec/system/editor/`. Browser specs use the web component at
+  `TEST_EDITOR_WEB_COMPONENT_URL` if set, otherwise `EDITOR_WEB_COMPONENT_URL`.
 - To run it locally, set the variables in `.env.example` and open <http://editor.localhost:3009>.
 
 ## Source in `editor-standalone`
