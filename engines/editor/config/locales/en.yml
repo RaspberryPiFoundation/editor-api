@@ -29,10 +29,6 @@ en:
         using_code_classroom: Using Code Classroom?
         where_to_start: Not sure where to start?
     projects:
-      actions_menu:
-        delete: Delete
-        label: Open project menu
-        rename: Rename
       delete_dialog:
         cancel: Cancel
         close: Close
