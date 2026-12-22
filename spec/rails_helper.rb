@@ -104,8 +104,8 @@ RSpec.configure do |config|
     config.after  { Bullet.end_request }
   end
 
-  config.before(:each, type: :system) do
-    driven_by :rack_test
+  config.before(:each, type: :system) do |example|
+    driven_by :rack_test unless example.metadata[:js]
   end
 
   config.around(:each, :inline_jobs) do |example|
@@ -135,7 +135,7 @@ RSpec.configure do |config|
     Rails.logger.debug { "Running tests against the database: #{db_config.database}" }
   end
 
-  config.before(:each, :js, type: :system) do
+  config.around(:each, :js, type: :system) do |example|
     # We need to allow net connect at this stage to allow WebDrivers to update
     # or Capybara to talk to selenium etc.
     WebMock.allow_net_connect!
@@ -148,6 +148,12 @@ RSpec.configure do |config|
     default_url_options[:host] = Capybara.server_host
 
     WebMock.disable_net_connect!(allow_localhost: true, allow: Capybara.server_host)
+
+    server = page.server
+    ClimateControl.modify(
+      HOST_URL: "http://#{server.host}:#{server.port}",
+      EDITOR_HOST_URL: "http://editor.localhost:#{server.port}"
+    ) { example.run }
   end
 end
 
