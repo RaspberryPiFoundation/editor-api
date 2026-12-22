@@ -5,7 +5,6 @@ module Editor
     include RpiAuth::Controllers::CurrentUser
     include Editor::AutoRefreshingToken
 
-    helper DesignSystem::StylesheetUrlHelper
     helper_method :current_locale, :themed?, :saved_theme, :app_theme
 
     THEMES = %w[light dark].freeze

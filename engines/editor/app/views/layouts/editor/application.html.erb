@@ -17,7 +17,7 @@
     <%= csp_meta_tag %>
     <%= yield :head %>
     <%= render DesignSystem::Meta::GoogleFontsComponent.new(fonts: :default) %>
-    <%= stylesheet_link_tag design_system_stylesheet_url(release_path: 'releases/v2.5.1') %>
+    <%= render DesignSystem::Meta::CoreStyleComponent.new %>
     <%= stylesheet_link_tag 'editor/application' %>
   </head>
   <body>
