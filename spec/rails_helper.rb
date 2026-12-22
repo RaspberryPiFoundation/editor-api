@@ -144,9 +144,6 @@ RSpec.configure do |config|
     Webdrivers::Geckodriver.update
     driven_by :selenium_headless, using: :firefox
 
-    # Need to set the hostname, otherwise it defaults to www.example.com.
-    default_url_options[:host] = Capybara.server_host
-
     WebMock.disable_net_connect!(allow_localhost: true, allow: Capybara.server_host)
 
     server = page.server
