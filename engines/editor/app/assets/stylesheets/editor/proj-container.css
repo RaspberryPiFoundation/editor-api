@@ -1,0 +1,16 @@
+.proj-container {
+  display: flex;
+  flex-direction: row;
+  overflow-y: hidden;
+  gap: var(--space-2);
+  flex: 1;
+
+  .project-wrapper {
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    flex: 1 1 auto;
+    overflow: hidden;
+  }
+}

@@ -44,6 +44,9 @@ code {
 }
 
 .c-editor__wc {
+  --editor-margin-block-start: 0;
+  --editor-panel-radius: 0;
+
   container-name: c-editor;
   container-type: normal;
   block-size: 100%;

@@ -15,16 +15,17 @@
     <title>Code Editor | Raspberry Pi</title>
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
+    <%= yield :head %>
     <%= render DesignSystem::Meta::GoogleFontsComponent.new(fonts: :default) %>
     <%= stylesheet_link_tag design_system_stylesheet_url(release_path: 'releases/v2.5.1') %>
     <%= stylesheet_link_tag 'editor/application' %>
   </head>
   <body>
     <div id="root">
-      <div id="app" class="--light app--editor">
+      <div id="app" class="--<%= app_theme %> app--editor"<% if themed? %> data-controller="theme" data-theme-saved-value="<%= saved_theme %>" data-action="editor-settingsUpdated@document->theme#update"<% end %>>
         <%= render 'editor/shared/global_nav' %>
         <%= yield %>
-        <%= render 'editor/shared/footer' %>
+        <%= render 'editor/shared/footer' unless content_for?(:hide_footer) %>
       </div>
     </div>
   </body>

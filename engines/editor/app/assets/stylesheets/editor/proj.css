@@ -1,0 +1,7 @@
+.proj {
+  display: flex;
+  flex-flow: column;
+  overflow: hidden;
+  flex: 1;
+  background-color: var(--editor-color-layer-accent);
+}

@@ -6,7 +6,7 @@ Editor::Engine.routes.draw do
 
   scope ':locale', locale: Regexp.union(Editor::LOCALES.keys) do
     get '/', to: 'home#show', as: :home
-    resources :projects, only: :index
+    resources :projects, only: %i[index show], param: :identifier
   end
 
   root to: redirect(path: '/en')

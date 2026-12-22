@@ -1,14 +1,37 @@
 # frozen_string_literal: true
 
+require 'project_loader'
+
 module Editor
   class ProjectsController < ApplicationController
-    before_action :require_user
+    before_action :require_user, only: :index
 
     def index
       @projects = personal_projects
     end
 
+    def show
+      @project = ProjectLoader.new(params[:identifier], [current_locale]).load
+      raise ActiveRecord::RecordNotFound unless @project && can?(:show, @project)
+
+      set_access_token_for_editor if current_user
+    end
+
     private
+
+    def themed?
+      action_name == 'show'
+    end
+
+    def set_access_token_for_editor
+      cookies[ProjectsHelper::ACCESS_TOKEN_COOKIE] = {
+        value: current_user.token,
+        path: request.path,
+        expires: 1.minute,
+        same_site: :strict,
+        secure: request.ssl?
+      }
+    end
 
     def require_user
       redirect_to home_path unless current_user

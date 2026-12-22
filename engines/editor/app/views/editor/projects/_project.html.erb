@@ -1,6 +1,6 @@
 <div class="editor-project-list__item">
   <div class="editor-project-list__info">
-    <a class="editor-project-list__title">
+    <a class="editor-project-list__title" href="<%= project_path(identifier: project.identifier) %>">
       <%= image_tag project_type_illustration(project), class: 'editor-project-list__type', alt: '' %>
       <div class="editor-project-list__copy">
         <div class="editor-project-list__name"><%= project.name %></div>

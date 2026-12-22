@@ -56,6 +56,7 @@ services:
       - SALESFORCE_CONNECT_USER=postgres
       - SALESFORCE_CONNECT_PASSWORD=password
       - SALESFORCE_CONNECT_DB=salesforce_development
+      - TEST_EDITOR_WEB_COMPONENT_URL=http://host.docker.internal:3011
     extra_hosts:
       - "host.docker.internal:host-gateway"
   smee:
