@@ -164,10 +164,6 @@
       display: flex;
     }
   }
-
-  @media screen and (max-width: 600px) {
-    display: none;
-  }
 }
 
 .editor-project-list__tag {
@@ -226,15 +222,5 @@
 
   .btn {
     margin: 0 var(--space-0-5);
-  }
-}
-
-.editor-project-list__menu {
-  display: none;
-  position: relative;
-
-  @media screen and (max-width: 600px) {
-    display: block;
-    grid-column: span 1;
   }
 }

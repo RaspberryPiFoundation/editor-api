@@ -14,7 +14,7 @@ RSpec.describe Editor::ProjectsController do
 
       get '/en/projects'
 
-      expect(response.body).to include('Your projects', 'My project', 'Web', 'Edited', 'Open project menu')
+      expect(response.body).to include('Your projects', 'My project', 'Web', 'Edited')
       expect(response.body).to include('href="/en/projects/my-project"')
       expect(response.body).not_to include("Someone else's project", 'Lesson project')
     end
