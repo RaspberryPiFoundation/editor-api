@@ -18,7 +18,7 @@ RSpec.describe 'Code Editor project list', :js do
     expect(page).to have_css('.editor-project-list__item', count: 1)
     click_on 'Load more projects'
 
-    expect(page).to have_text('Oldest project')
+    expect(page).to have_text('newest project')
     expect(page).to have_no_text('Load more projects')
   end
 
