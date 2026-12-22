@@ -10,11 +10,12 @@ RSpec.describe 'Code Editor project list', :js do
   end
 
   it 'loads more projects' do
+    stub_const('Editor::ProjectsController::PAGE_SIZE', 1)
     create(:project, user_id: user.id, name: 'Oldest project', updated_at: 1.day.ago)
-    create_list(:project, 8, user_id: user.id)
+    create(:project, user_id: user.id)
 
     visit "#{ENV.fetch('EDITOR_HOST_URL')}/en/projects"
-    expect(page).to have_css('.editor-project-list__item', count: 8)
+    expect(page).to have_css('.editor-project-list__item', count: 1)
     click_on 'Load more projects'
 
     expect(page).to have_text('Oldest project')

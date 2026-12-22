@@ -4,7 +4,7 @@ require 'project_loader'
 
 module Editor
   class ProjectsController < ApplicationController
-    PAGE_SIZE = 8
+    PAGE_SIZE = 20
 
     before_action :require_user, except: :show
 
