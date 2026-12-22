@@ -32,4 +32,15 @@ RSpec.describe 'Code Editor project list', :js do
     expect(page).to have_text('You have renamed your project.')
     expect(page).to have_text('New name')
   end
+
+  it 'deletes a project' do
+    create(:project, user_id: user.id, name: 'Unwanted project')
+
+    visit "#{ENV.fetch('EDITOR_HOST_URL')}/en/projects"
+    click_on 'Delete project'
+    within('dialog[open]') { click_on 'Delete' }
+
+    expect(page).to have_text('No projects created yet')
+    expect(page).to have_no_text('Unwanted project')
+  end
 end

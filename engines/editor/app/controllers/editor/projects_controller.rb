@@ -27,6 +27,14 @@ module Editor
       redirect_to projects_path, notice: t('.renamed')
     end
 
+    def destroy
+      project = personal_projects.find(params.expect(:id))
+      authorize! :destroy, project
+
+      project.destroy!
+      redirect_to projects_path
+    end
+
     private
 
     def themed?

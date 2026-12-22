@@ -1,0 +1,7 @@
+<%= render DesignSystem::ModalComponent.new(id: dom_id(project, :delete_dialog), title: t('.heading'), close_label: t('.close')) do |modal| %>
+  <% modal.with_action(text: t('.delete'), type: :submit, modifiers: [:primary, :danger], form: dom_id(project, :delete_form)) %>
+  <% modal.with_action(text: t('.cancel'), type: :button, modifiers: [:secondary], autofocus: true, commandfor: dom_id(project, :delete_dialog), command: 'close') %>
+  <%= form_with url: personal_project_path(id: project), method: :delete, id: dom_id(project, :delete_form) do %>
+    <p><%= t('.text') %></p>
+  <% end %>
+<% end %>

@@ -159,4 +159,26 @@ RSpec.describe Editor::ProjectsController do
       expect(project.reload.name).to eq('Old name')
     end
   end
+
+  describe 'DELETE /:locale/projects/:id' do
+    it 'deletes the project' do
+      project = create(:project, user_id: user.id)
+      sign_in(user)
+
+      delete "/en/projects/#{project.id}"
+
+      expect(Project.exists?(project.id)).to be(false)
+      expect(response).to redirect_to('/en/projects')
+    end
+
+    it "does not delete someone else's project" do
+      project = create(:project)
+      sign_in(user)
+
+      delete "/en/projects/#{project.id}"
+
+      expect(response).to have_http_status(:not_found)
+      expect(Project.exists?(project.id)).to be(true)
+    end
+  end
 end
