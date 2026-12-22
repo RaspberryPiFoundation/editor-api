@@ -26,6 +26,7 @@
         <%= render 'editor/shared/global_nav' %>
         <%= yield %>
         <%= render 'editor/shared/footer' unless content_for?(:hide_footer) %>
+        <%= render 'editor/shared/notice' %>
       </div>
     </div>
   </body>

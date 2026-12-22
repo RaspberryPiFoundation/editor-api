@@ -62,6 +62,10 @@ code {
   scrollbar-width: none;
 }
 
+.app--editor {
+  --rpf-modal-max-inline-size: 560px;
+}
+
 .app--editor.--light {
   --editor-color-layer-1: var(--rpf-off-white);
   --editor-color-layer-2: var(--rpf-white);

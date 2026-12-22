@@ -1,0 +1,13 @@
+<%= render DesignSystem::ModalComponent.new(id: dom_id(project, :rename_dialog), title: t('.heading'), close_label: t('.close')) do |modal| %>
+  <% modal.with_action(text: t('.save'), type: :submit, modifiers: [:primary], form: dom_id(project, :rename_form)) %>
+  <% modal.with_action(text: t('.cancel'), type: :button, modifiers: [:secondary], commandfor: dom_id(project, :rename_dialog), command: 'close') %>
+  <%= form_with url: personal_project_path(id: project), method: :patch, id: dom_id(project, :rename_form) do %>
+    <%= render DesignSystem::Form::TextInputComponent.new(
+          label: t('.input_label'),
+          id: dom_id(project, :name),
+          name: 'project[name]',
+          value: project.name,
+          modifiers: [:'full-width']
+        ) %>
+  <% end %>
+<% end %>

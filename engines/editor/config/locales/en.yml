@@ -52,3 +52,11 @@ en:
           html: Web
           python: Python
         updated: Edited
+      rename_dialog:
+        cancel: Do not save
+        close: Close
+        heading: Rename project
+        input_label: Change the name of your project
+        save: Save
+      update:
+        renamed: You have renamed your project.
