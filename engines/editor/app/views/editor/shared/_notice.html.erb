@@ -1,0 +1,8 @@
+<% if notice %>
+  <div class="toast--bottom-center" role="status" data-controller="toast">
+    <div class="toast--bottom-center__message">
+      <%= image_tag 'editor/icons/check.svg', alt: '' %>
+      <%= notice %>
+    </div>
+  </div>
+<% end %>

@@ -20,4 +20,16 @@ RSpec.describe 'Code Editor project list', :js do
     expect(page).to have_text('Oldest project')
     expect(page).to have_no_text('Load more projects')
   end
+
+  it 'renames a project' do
+    create(:project, user_id: user.id, name: 'Old name')
+
+    visit "#{ENV.fetch('EDITOR_HOST_URL')}/en/projects"
+    click_on 'Rename project'
+    fill_in 'Change the name of your project', with: 'New name'
+    click_on 'Save'
+
+    expect(page).to have_text('You have renamed your project.')
+    expect(page).to have_text('New name')
+  end
 end

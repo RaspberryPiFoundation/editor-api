@@ -136,4 +136,27 @@ RSpec.describe Editor::ProjectsController do
       expect(response).to have_http_status(:not_found)
     end
   end
+
+  describe 'PATCH /:locale/projects/:id' do
+    it 'renames the project and shows a message' do
+      project = create(:project, user_id: user.id, name: 'Old name')
+      sign_in(user)
+
+      patch "/en/projects/#{project.id}", params: { project: { name: 'New name' } }
+
+      expect(project.reload.name).to eq('New name')
+      follow_redirect!
+      expect(response.body).to include('You have renamed your project.')
+    end
+
+    it "does not rename someone else's project" do
+      project = create(:project, name: 'Old name')
+      sign_in(user)
+
+      patch "/en/projects/#{project.id}", params: { project: { name: 'New name' } }
+
+      expect(response).to have_http_status(:not_found)
+      expect(project.reload.name).to eq('Old name')
+    end
+  end
 end

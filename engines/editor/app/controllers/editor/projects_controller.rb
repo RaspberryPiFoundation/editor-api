@@ -6,7 +6,7 @@ module Editor
   class ProjectsController < ApplicationController
     PAGE_SIZE = 8
 
-    before_action :require_user, only: :index
+    before_action :require_user, except: :show
 
     def index
       @projects = personal_projects.page(params[:page]).per(PAGE_SIZE).without_count
@@ -17,6 +17,14 @@ module Editor
       raise ActiveRecord::RecordNotFound unless @project && can?(:show, @project)
 
       set_access_token_for_editor if current_user
+    end
+
+    def update
+      project = personal_projects.find(params.expect(:id))
+      authorize! :update, project
+
+      project.update!(params.expect(project: [:name]))
+      redirect_to projects_path, notice: t('.renamed')
     end
 
     private

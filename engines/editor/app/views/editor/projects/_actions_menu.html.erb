@@ -4,7 +4,7 @@
   </button>
   <ul class="context-menu context-menu--light" role="menu" hidden data-menu-target="menu">
     <li role="none">
-      <button type="button" role="menuitem" class="btn context-menu__item" data-action="menu#close">
+      <button type="button" role="menuitem" class="btn context-menu__item" data-action="menu#close" commandfor="<%= dom_id(project, :rename_dialog) %>" command="show-modal">
         <%= image_tag 'editor/icons/edit.svg', alt: '' %>
         &nbsp;<%= t('.rename') %>
       </button>
