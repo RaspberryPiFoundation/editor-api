@@ -27,9 +27,10 @@ RSpec.describe Editor::ProjectsController do
       expect(response.body).to include('No projects created yet')
     end
 
-    it 'shows the 8 most recently edited projects with a link to load more' do
+    it 'shows a page of the most recently edited projects with a link to load more' do
+      stub_const('Editor::ProjectsController::PAGE_SIZE', 1)
       create(:project, user_id: user.id, name: 'Oldest project', updated_at: 1.day.ago)
-      create_list(:project, 8, user_id: user.id)
+      create(:project, user_id: user.id)
       sign_in(user)
 
       get '/en/projects'
@@ -39,8 +40,9 @@ RSpec.describe Editor::ProjectsController do
     end
 
     it 'appends the next page of projects with a Turbo Stream' do
+      stub_const('Editor::ProjectsController::PAGE_SIZE', 1)
       create(:project, user_id: user.id, name: 'Oldest project', updated_at: 1.day.ago)
-      create_list(:project, 8, user_id: user.id)
+      create(:project, user_id: user.id)
       sign_in(user)
 
       get '/en/projects', params: { page: 2 }, headers: { Accept: 'text/vnd.turbo-stream.html' }
