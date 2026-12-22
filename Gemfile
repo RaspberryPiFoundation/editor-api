@@ -14,7 +14,7 @@ gem 'cancancan', '~> 3.7'
 gem 'countries'
 gem 'csv', '~> 3.3'
 source 'https://rubygems.pkg.github.com/raspberrypifoundation' do
-  gem 'design_system_rails', '~> 0.19.0'
+  gem 'design_system_rails', '~> 1.2'
 end
 gem 'email_validator'
 gem 'faker'
