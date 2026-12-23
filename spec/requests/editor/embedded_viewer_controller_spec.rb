@@ -17,6 +17,15 @@ RSpec.describe Editor::EmbeddedViewerController do
       expect(response.body).not_to include('rpf-global-nav', 'class="footer"', 'auth_key')
     end
 
+    it 'can be embedded in other sites' do
+      create(:project, identifier: 'public-project', user_id: nil, locale: 'en')
+
+      get '/en/embed/viewer/public-project'
+
+      expect(response.headers).to include('Cross-Origin-Resource-Policy' => 'cross-origin')
+      expect(response.headers).not_to include('X-Frame-Options')
+    end
+
     it 'returns not found for private projects, even for their owner' do
       user = build(:user)
       create(:project, identifier: 'my-project', user_id: user.id, locale: 'en')

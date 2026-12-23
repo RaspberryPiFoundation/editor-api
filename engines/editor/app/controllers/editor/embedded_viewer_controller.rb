@@ -7,6 +7,7 @@ module Editor
     layout 'editor/embedded'
 
     skip_before_action :refresh_token_if_expiring
+    before_action :allow_embedding_in_other_sites
 
     def show
       @project = ProjectLoader.new(params[:identifier], [current_locale]).load
@@ -17,6 +18,11 @@ module Editor
 
     def current_ability
       @current_ability ||= ::Ability.new(nil)
+    end
+
+    def allow_embedding_in_other_sites
+      response.headers.delete('X-Frame-Options')
+      response.headers['Cross-Origin-Resource-Policy'] = 'cross-origin'
     end
   end
 end
