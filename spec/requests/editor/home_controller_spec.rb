@@ -31,6 +31,18 @@ RSpec.describe Editor::HomeController do
       )
     end
 
+    it 'links logged out users to the homepage and Code Classroom' do
+      get '/fr-FR'
+      expect(response.body).to include('href="/fr-FR"', %(href="#{ENV.fetch('EDITOR_PUBLIC_URL')}/fr-FR"))
+      expect(response.body).not_to include('Your Projects')
+    end
+
+    it 'links logged in users to their projects' do
+      sign_in(build(:user))
+      get '/en'
+      expect(response.body).to include('href="/en/projects"', 'Your Projects')
+    end
+
     it 'does not show logged in users how to log in' do
       sign_in(build(:user))
       get '/en'
