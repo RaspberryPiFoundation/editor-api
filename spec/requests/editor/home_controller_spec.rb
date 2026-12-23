@@ -85,10 +85,11 @@ RSpec.describe Editor::HomeController do
       expect(response).to have_http_status(:not_found)
     end
 
-    it 'renders the global nav with log in and the footer' do
+    it 'renders the global nav with log in, sign up and the footer' do
       get '/en'
       expect(response.body).to include('<rpf-global-nav')
-      expect(response.body).to include('logged-in="false"', 'log-in-path="/auth/rpi"', 'log-out-path="/logout"')
+      expect(response.body).to include('logged-in="false"', 'log-in-path="/auth/rpi"',
+                                       'sign-up-path="/auth/rpi?login_options=force_signup"', 'log-out-path="/logout"')
       expect(response.body).to include('Raspberry Pi Foundation UK registered charity 1129409')
     end
 
