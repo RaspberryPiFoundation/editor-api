@@ -1,4 +1,5 @@
 <% content_for :head do %>
+  <%= render 'editor/shared/access_token' if browser_preview? %>
   <script src="<%= editor_web_component_url %>/web-component.js" crossorigin defer></script>
 <% end %>
 <main class="embedded-viewer">

@@ -35,5 +35,18 @@ RSpec.describe Editor::EmbeddedViewerController do
 
       expect(response).to have_http_status(:not_found)
     end
+
+    it "previews the user's own private project, without letting other sites embed it" do
+      user = build(:user)
+      create(:project, identifier: 'my-project', user_id: user.id, locale: 'en')
+      sign_in(user)
+
+      get '/en/embed/viewer/my-project?browserPreview=true'
+
+      expect(response.body).to include('identifier="my-project"', 'auth_key=')
+      expect(response.cookies).to include('editor_access_token' => be_present)
+      expect(response.headers).to include('X-Frame-Options' => 'SAMEORIGIN')
+      expect(response.headers).not_to include('Cross-Origin-Resource-Policy')
+    end
   end
 end

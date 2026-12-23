@@ -4,20 +4,29 @@ require 'project_loader'
 
 module Editor
   class EmbeddedViewerController < ApplicationController
-    layout 'editor/embedded'
+    include Editor::AccessTokenHandoff
 
-    skip_before_action :refresh_token_if_expiring
-    before_action :allow_embedding_in_other_sites
+    layout 'editor/embedded'
+    helper_method :browser_preview?
+
+    skip_before_action :refresh_token_if_expiring, unless: :browser_preview?
+    before_action :allow_embedding_in_other_sites, unless: :browser_preview?
 
     def show
       @project = ProjectLoader.new(params[:identifier], [current_locale]).load
       raise ActiveRecord::RecordNotFound unless @project && can?(:show, @project)
+
+      set_access_token_for_editor if browser_preview?
     end
 
     private
 
+    def browser_preview?
+      params[:browserPreview] == 'true'
+    end
+
     def current_ability
-      @current_ability ||= ::Ability.new(nil)
+      @current_ability ||= ::Ability.new(browser_preview? ? current_user : nil)
     end
 
     def allow_embedding_in_other_sites
