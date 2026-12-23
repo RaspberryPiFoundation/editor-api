@@ -68,3 +68,20 @@
   inline-size: var(--space-0-25);
   background-color: var(--rpf-grey-150);
 }
+
+@media screen and (max-width: 600px) {
+  .secondary-nav {
+    padding-block: var(--space-2) var(--space-1);
+    row-gap: 0;
+  }
+
+  .secondary-nav__title {
+    font-size: var(--font-size-1-5);
+    line-height: var(--line-height-1-5);
+  }
+
+  .secondary-nav__links {
+    font-size: var(--font-size-1);
+    column-gap: var(--space-2);
+  }
+}
