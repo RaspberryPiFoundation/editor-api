@@ -5,3 +5,24 @@
   overflow: hidden;
   background-color: white;
 }
+
+.embedded-viewer__not-found {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1rem;
+  text-align: center;
+  color: #212121;
+}
+
+.embedded-viewer__title {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.embedded-viewer__text {
+  margin: 0;
+}

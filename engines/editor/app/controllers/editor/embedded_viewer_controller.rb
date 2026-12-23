@@ -14,7 +14,7 @@ module Editor
 
     def show
       @project = ProjectLoader.new(params[:identifier], [current_locale]).load
-      raise ActiveRecord::RecordNotFound unless @project && can?(:show, @project)
+      return render :not_found, status: :not_found unless @project && can?(:show, @project)
 
       set_access_token_for_editor if browser_preview?
     end

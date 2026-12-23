@@ -26,7 +26,7 @@ RSpec.describe Editor::EmbeddedViewerController do
       expect(response.headers).not_to include('X-Frame-Options')
     end
 
-    it 'returns not found for private projects, even for their owner' do
+    it 'explains that private projects are not found, even to their owner' do
       user = build(:user)
       create(:project, identifier: 'my-project', user_id: user.id, locale: 'en')
       sign_in(user)
@@ -34,6 +34,8 @@ RSpec.describe Editor::EmbeddedViewerController do
       get '/en/embed/viewer/my-project'
 
       expect(response).to have_http_status(:not_found)
+      expect(response.body).to include('This project does not exist', 'Explore Projects site')
+      expect(response.headers).to include('Cross-Origin-Resource-Policy' => 'cross-origin')
     end
 
     it "previews the user's own private project, without letting other sites embed it" do
