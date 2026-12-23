@@ -15,6 +15,7 @@ en:
         education: For Education
         home: Home
         projects: Your Projects
+        school: Your School
       show:
         also_discover_html: Teachers can also discover %{experience_cs}, a Scratch-based curriculum with step-by-step projects for the classroom.
         choose_language: What do you want to code with?

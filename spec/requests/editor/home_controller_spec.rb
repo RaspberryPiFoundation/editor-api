@@ -41,6 +41,17 @@ RSpec.describe Editor::HomeController do
       sign_in(build(:user))
       get '/en'
       expect(response.body).to include('href="/en/projects"', 'Your Projects')
+      expect(response.body).not_to include('Your School')
+    end
+
+    %i[teacher_role owner_role].each do |role|
+      it "links a user with a #{role} to their school" do
+        user = build(:user)
+        create(role, user_id: user.id)
+        sign_in(user)
+        get '/en'
+        expect(response.body).to include(%(href="#{ENV.fetch('EDITOR_PUBLIC_URL')}/en/school"), 'Your School')
+      end
     end
 
     it 'does not show logged in users how to log in' do

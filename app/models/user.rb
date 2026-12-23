@@ -58,6 +58,10 @@ class User
     Role.student.exists?(user_id: id)
   end
 
+  def teacher_or_owner?
+    Role.exists?(user_id: id, role: %i[teacher owner])
+  end
+
   def school_id
     @school_id if student_account_type?
   end

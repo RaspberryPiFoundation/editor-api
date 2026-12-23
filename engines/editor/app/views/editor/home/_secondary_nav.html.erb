@@ -12,6 +12,11 @@
       <a class="secondary-nav__link" href="<%= projects_path %>">
         <span class="secondary-nav__link-text"><%= t('.projects') %></span>
       </a>
+      <% if current_user.teacher_or_owner? %>
+        <a class="secondary-nav__link" href="<%= code_classroom_url("/#{current_locale}/school") %>">
+          <span class="secondary-nav__link-text"><%= t('.school') %></span>
+        </a>
+      <% end %>
     <% end %>
   </div>
 </nav>
