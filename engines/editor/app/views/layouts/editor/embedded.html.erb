@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="<%= current_locale %>">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Code Editor, created by the Raspberry Pi Foundation" />
+    <%= favicon_link_tag 'editor/favicon.ico' %>
+    <%= render DesignSystem::Meta::GoogleTagManagerComponent.new(gtm_container_id: ENV.fetch('EDITOR_GOOGLE_TAG_MANAGER_ID', nil)) %>
+    <%= render 'editor/shared/plausible' %>
+    <title>Code Editor | Raspberry Pi</title>
+    <%= csp_meta_tag %>
+    <%= yield :head %>
+    <%= render DesignSystem::Meta::GoogleFontsComponent.new(fonts: :default) %>
+    <%= stylesheet_link_tag 'editor/application' %>
+  </head>
+  <body>
+    <div id="root">
+      <div id="app" class="--light app--editor">
+        <%= yield %>
+      </div>
+    </div>
+  </body>
+</html>

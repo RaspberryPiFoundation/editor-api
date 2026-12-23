@@ -1,0 +1,6 @@
+<% content_for :head do %>
+  <script src="<%= editor_web_component_url %>/web-component.js" crossorigin defer></script>
+<% end %>
+<main class="embedded-viewer">
+  <%= content_tag 'editor-wc', '', class: 'c-editor__wc', identifier: @project.identifier, locale: current_locale, **embedded_web_component_options %>
+</main>

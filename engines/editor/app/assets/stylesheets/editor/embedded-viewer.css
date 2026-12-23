@@ -1,0 +1,7 @@
+.embedded-viewer {
+  display: flex;
+  flex: 1 1 auto;
+  block-size: auto;
+  overflow: hidden;
+  background-color: white;
+}
