@@ -10,7 +10,11 @@ module Editor
     end
 
     def code_classroom_login_url(user_type)
-      URI.join(ENV.fetch('EDITOR_PUBLIC_URL'), "/auth/user_login/#{user_type}").to_s
+      code_classroom_url("/auth/user_login/#{user_type}")
+    end
+
+    def code_classroom_url(path)
+      URI.join(ENV.fetch('EDITOR_PUBLIC_URL'), path).to_s
     end
   end
 end

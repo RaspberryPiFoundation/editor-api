@@ -31,6 +31,29 @@ RSpec.describe Editor::HomeController do
       )
     end
 
+    it 'links logged out users to the homepage and Code Classroom' do
+      get '/fr-FR'
+      expect(response.body).to include('href="/fr-FR"', %(href="#{ENV.fetch('EDITOR_PUBLIC_URL')}/fr-FR"))
+      expect(response.body).not_to include('Your Projects')
+    end
+
+    it 'links logged in users to their projects' do
+      sign_in(build(:user))
+      get '/en'
+      expect(response.body).to include('href="/en/projects"', 'Your Projects')
+      expect(response.body).not_to include('Your School')
+    end
+
+    %i[teacher_role owner_role].each do |role|
+      it "links a user with a #{role} to their school" do
+        user = build(:user)
+        create(role, user_id: user.id)
+        sign_in(user)
+        get '/en'
+        expect(response.body).to include(%(href="#{ENV.fetch('EDITOR_PUBLIC_URL')}/en/school"), 'Your School')
+      end
+    end
+
     it 'does not show logged in users how to log in' do
       sign_in(build(:user))
       get '/en'
@@ -62,10 +85,11 @@ RSpec.describe Editor::HomeController do
       expect(response).to have_http_status(:not_found)
     end
 
-    it 'renders the global nav with log in and the footer' do
+    it 'renders the global nav with log in, sign up and the footer' do
       get '/en'
       expect(response.body).to include('<rpf-global-nav')
-      expect(response.body).to include('logged-in="false"', 'log-in-path="/auth/rpi"', 'log-out-path="/logout"')
+      expect(response.body).to include('logged-in="false"', 'log-in-path="/auth/rpi"',
+                                       'sign-up-path="/auth/rpi?login_options=force_signup"', 'log-out-path="/logout"')
       expect(response.body).to include('Raspberry Pi Foundation UK registered charity 1129409')
     end
 
