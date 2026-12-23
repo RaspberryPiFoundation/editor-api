@@ -14,7 +14,7 @@ RSpec.describe Editor::ProjectsController do
 
       get '/en/projects'
 
-      expect(response.body).to include('Your projects', 'My project', 'Web', 'Edited', 'Open project menu')
+      expect(response.body).to include('Your projects', 'My project', 'Web', 'Edited')
       expect(response.body).to include('href="/en/projects/my-project"')
       expect(response.body).not_to include("Someone else's project", 'Lesson project')
     end
@@ -25,6 +25,30 @@ RSpec.describe Editor::ProjectsController do
       get '/en/projects'
 
       expect(response.body).to include('No projects created yet')
+    end
+
+    it 'shows a page of the most recently edited projects with a link to load more' do
+      stub_const('Editor::ProjectsController::PAGE_SIZE', 1)
+      create(:project, user_id: user.id, name: 'Oldest project', updated_at: 1.day.ago)
+      create(:project, user_id: user.id)
+      sign_in(user)
+
+      get '/en/projects'
+
+      expect(response.body).to include('href="/en/projects?page=2"')
+      expect(response.body).not_to include('Oldest project')
+    end
+
+    it 'appends the next page of projects with a Turbo Stream' do
+      stub_const('Editor::ProjectsController::PAGE_SIZE', 1)
+      create(:project, user_id: user.id, name: 'Oldest project', updated_at: 1.day.ago)
+      create(:project, user_id: user.id)
+      sign_in(user)
+
+      get '/en/projects', params: { page: 2 }, headers: { Accept: 'text/vnd.turbo-stream.html' }
+
+      expect(response.body).to include('<turbo-stream action="append" target="projects">', 'Oldest project')
+      expect(response.body).not_to include('page=3')
     end
 
     it 'redirects logged out users to the homepage' do
@@ -112,6 +136,51 @@ RSpec.describe Editor::ProjectsController do
       get '/en/projects/missing-project'
 
       expect(response).to have_http_status(:not_found)
+    end
+  end
+
+  describe 'PATCH /:locale/projects/:id' do
+    it 'renames the project and shows a message' do
+      project = create(:project, user_id: user.id, name: 'Old name')
+      sign_in(user)
+
+      patch "/en/projects/#{project.id}", params: { project: { name: 'New name' } }
+
+      expect(project.reload.name).to eq('New name')
+      follow_redirect!
+      expect(response.body).to include('You have renamed your project.')
+    end
+
+    it "does not rename someone else's project" do
+      project = create(:project, name: 'Old name')
+      sign_in(user)
+
+      patch "/en/projects/#{project.id}", params: { project: { name: 'New name' } }
+
+      expect(response).to have_http_status(:not_found)
+      expect(project.reload.name).to eq('Old name')
+    end
+  end
+
+  describe 'DELETE /:locale/projects/:id' do
+    it 'deletes the project' do
+      project = create(:project, user_id: user.id)
+      sign_in(user)
+
+      delete "/en/projects/#{project.id}"
+
+      expect(Project.exists?(project.id)).to be(false)
+      expect(response).to redirect_to('/en/projects')
+    end
+
+    it "does not delete someone else's project" do
+      project = create(:project)
+      sign_in(user)
+
+      delete "/en/projects/#{project.id}"
+
+      expect(response).to have_http_status(:not_found)
+      expect(Project.exists?(project.id)).to be(true)
     end
   end
 end

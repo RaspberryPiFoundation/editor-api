@@ -12,7 +12,7 @@
     </div>
   </header>
   <div class="editor-project-list">
-    <div class="editor-project-list__container">
+    <div class="editor-project-list__container" id="projects">
       <% if @projects.any? %>
         <%= render partial: 'project', collection: @projects %>
       <% else %>
@@ -22,4 +22,7 @@
       <% end %>
     </div>
   </div>
+  <% if @projects.any? %>
+    <%= render 'pagination', projects: @projects %>
+  <% end %>
 </main>

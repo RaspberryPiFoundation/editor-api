@@ -29,16 +29,20 @@ en:
         using_code_classroom: Using Code Classroom?
         where_to_start: Not sure where to start?
     projects:
-      actions_menu:
+      delete_dialog:
+        cancel: Cancel
+        close: Close
         delete: Delete
-        label: Open project menu
-        rename: Rename
+        heading: Delete project
+        text: Are you sure you want to delete this project?
       index:
         empty: No projects created yet
         home: Code Editor home
         new_project: Create a new project
         text: Select a project to continue coding, view, or edit it.
         title: Your projects
+      pagination:
+        more: Load more projects
       project:
         delete: Delete
         delete_label: Delete project
@@ -50,3 +54,11 @@ en:
           html: Web
           python: Python
         updated: Edited
+      rename_dialog:
+        cancel: Do not save
+        close: Close
+        heading: Rename project
+        input_label: Change the name of your project
+        save: Save
+      update:
+        renamed: You have renamed your project.

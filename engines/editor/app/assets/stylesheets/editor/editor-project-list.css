@@ -164,10 +164,6 @@
       display: flex;
     }
   }
-
-  @media screen and (max-width: 600px) {
-    display: none;
-  }
 }
 
 .editor-project-list__tag {
@@ -206,12 +202,25 @@
   }
 }
 
-.editor-project-list__menu {
-  display: none;
-  position: relative;
+.editor-project-list-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-block-end: var(--space-5);
 
-  @media screen and (max-width: 600px) {
-    display: block;
-    grid-column: span 1;
+  svg {
+    margin: 0;
+  }
+}
+
+.editor-project-pagination__buttons {
+  display: flex;
+  block-size: 100%;
+  justify-content: center;
+  min-inline-size: fit-content;
+  inline-size: 100px;
+
+  .btn {
+    margin: 0 var(--space-0-5);
   }
 }

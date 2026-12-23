@@ -1,0 +1,2 @@
+<%= turbo_stream.append 'projects', partial: 'project', collection: @projects %>
+<%= turbo_stream.replace 'projects_pagination', partial: 'pagination', locals: { projects: @projects } %>

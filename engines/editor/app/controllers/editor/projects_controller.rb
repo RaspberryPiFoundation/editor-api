@@ -4,10 +4,12 @@ require 'project_loader'
 
 module Editor
   class ProjectsController < ApplicationController
-    before_action :require_user, only: :index
+    PAGE_SIZE = 20
+
+    before_action :require_user, except: :show
 
     def index
-      @projects = personal_projects
+      @projects = personal_projects.page(params[:page]).per(PAGE_SIZE).without_count
     end
 
     def show
@@ -15,6 +17,22 @@ module Editor
       raise ActiveRecord::RecordNotFound unless @project && can?(:show, @project)
 
       set_access_token_for_editor if current_user
+    end
+
+    def update
+      project = personal_projects.find(params.expect(:id))
+      authorize! :update, project
+
+      project.update!(params.expect(project: [:name]))
+      redirect_to projects_path, notice: t('.renamed')
+    end
+
+    def destroy
+      project = personal_projects.find(params.expect(:id))
+      authorize! :destroy, project
+
+      project.destroy!
+      redirect_to projects_path
     end
 
     private

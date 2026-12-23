@@ -592,6 +592,9 @@ GEM
       date
     timeout (0.6.1)
     tsort (0.2.0)
+    turbo-rails (2.0.23)
+      actionpack (>= 7.1.0)
+      railties (>= 7.1.0)
     tzinfo (2.0.6)
       concurrent-ruby (~> 1.0)
     unaccent (0.4.0)
@@ -637,7 +640,7 @@ GEM
 GEM
   remote: https://rubygems.pkg.github.com/raspberrypifoundation/
   specs:
-    design_system_rails (0.19.0)
+    design_system_rails (1.2.0)
       cssbundling-rails (~> 1.2)
       importmap-rails
       rails (>= 7.0, < 9.0)
@@ -668,7 +671,7 @@ DEPENDENCIES
   csv (~> 3.3)
   database_cleaner-active_record
   debug
-  design_system_rails (~> 0.19.0)!
+  design_system_rails (~> 1.2)!
   dotenv-rails
   email_validator
   factory_bot_rails
@@ -725,6 +728,7 @@ DEPENDENCIES
   simplecov
   statesman
   stimulus-rails
+  turbo-rails
   webdrivers
   webmock
 

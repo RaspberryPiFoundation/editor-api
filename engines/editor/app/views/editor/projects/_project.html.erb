@@ -12,8 +12,9 @@
     </a>
   </div>
   <div class="editor-project-list__actions">
-    <%= rpf_button text: t('.rename'), type: :button, icon: 'edit', modifiers: [:tertiary], title: t('.rename_label') %>
-    <%= rpf_button text: t('.delete'), type: :button, icon: 'delete', modifiers: [:tertiary], title: t('.delete_label') %>
+    <%= rpf_button text: tag.span(t('.rename')), type: :button, icon: 'edit', modifiers: [:tertiary], title: t('.rename_label'), commandfor: dom_id(project, :rename_dialog), command: 'show-modal' %>
+    <%= rpf_button text: tag.span(t('.delete')), type: :button, icon: 'delete', modifiers: [:tertiary], title: t('.delete_label'), commandfor: dom_id(project, :delete_dialog), command: 'show-modal' %>
   </div>
-  <%= render 'actions_menu' %>
+  <%= render 'rename_dialog', project: %>
+  <%= render 'delete_dialog', project: %>
 </div>
