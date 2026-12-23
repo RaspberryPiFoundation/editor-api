@@ -1,0 +1,18 @@
+<%= javascript_tag do %>
+  (() => {
+    const authKey = <%== editor_web_component_auth_key.to_json %>;
+    const userId = <%== current_user&.id.to_json %>;
+    const cookieName = <%== Editor::ProjectsHelper::ACCESS_TOKEN_COOKIE.to_json %>;
+    const accessTokenCookie = document.cookie
+      .split("; ")
+      .find((cookie) => cookie.startsWith(`${cookieName}=`));
+
+    if (!userId) {
+      localStorage.removeItem(authKey);
+    } else if (accessTokenCookie) {
+      document.cookie = `${cookieName}=; Max-Age=0; Path=${location.pathname}`;
+      const accessToken = decodeURIComponent(accessTokenCookie.slice(cookieName.length + 1));
+      localStorage.setItem(authKey, JSON.stringify({ access_token: accessToken, profile: { user: userId } }));
+    }
+  })();
+<% end %>

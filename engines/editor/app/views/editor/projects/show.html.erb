@@ -1,23 +1,6 @@
 <% content_for :hide_footer, 'true' %>
 <% content_for :head do %>
-  <%= javascript_tag do %>
-    (() => {
-      const authKey = <%== editor_web_component_auth_key.to_json %>;
-      const userId = <%== current_user&.id.to_json %>;
-      const cookieName = <%== Editor::ProjectsHelper::ACCESS_TOKEN_COOKIE.to_json %>;
-      const accessTokenCookie = document.cookie
-        .split("; ")
-        .find((cookie) => cookie.startsWith(`${cookieName}=`));
-
-      if (!userId) {
-        localStorage.removeItem(authKey);
-      } else if (accessTokenCookie) {
-        document.cookie = `${cookieName}=; Max-Age=0; Path=${location.pathname}`;
-        const accessToken = decodeURIComponent(accessTokenCookie.slice(cookieName.length + 1));
-        localStorage.setItem(authKey, JSON.stringify({ access_token: accessToken, profile: { user: userId } }));
-      }
-    })();
-  <% end %>
+  <%= render 'editor/shared/access_token' %>
   <script src="<%= editor_web_component_url %>/web-component.js" crossorigin defer></script>
 <% end %>
 <div class="proj" data-controller="project" data-project-projects-path-value="<%= projects_path %>" data-action="editor-projectIdentifierChanged@document->project#showRemix popstate@window->project#showProjectInUrl editor-navigateToProjectsPage@document->project#showProjects editor-logIn@document->project#logIn click@document->project#followLink">
