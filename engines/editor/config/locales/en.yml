@@ -1,5 +1,10 @@
 en:
   editor:
+    embedded_viewer:
+      not_found:
+        projects_site: Explore Projects site
+        text: Visit the Projects site for cool project ideas
+        title: This project does not exist
     footer:
       accessibility: Accessibility
       charity_name_and_number: Raspberry Pi Foundation UK registered charity 1129409

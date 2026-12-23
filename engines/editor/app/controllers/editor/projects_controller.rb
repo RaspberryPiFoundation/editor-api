@@ -4,6 +4,8 @@ require 'project_loader'
 
 module Editor
   class ProjectsController < ApplicationController
+    include Editor::AccessTokenHandoff
+
     before_action :require_user, only: :index
 
     def index
@@ -14,23 +16,13 @@ module Editor
       @project = ProjectLoader.new(params[:identifier], [current_locale]).load
       raise ActiveRecord::RecordNotFound unless @project && can?(:show, @project)
 
-      set_access_token_for_editor if current_user
+      set_access_token_for_editor
     end
 
     private
 
     def themed?
       action_name == 'show'
-    end
-
-    def set_access_token_for_editor
-      cookies[ProjectsHelper::ACCESS_TOKEN_COOKIE] = {
-        value: current_user.token,
-        path: request.path,
-        expires: 1.minute,
-        same_site: :strict,
-        secure: request.ssl?
-      }
     end
 
     def require_user

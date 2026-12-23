@@ -9,5 +9,7 @@ Editor::Engine.routes.draw do
     resources :projects, only: %i[index show], param: :identifier
   end
 
+  get ':locale/embed/viewer/:identifier', to: 'embedded_viewer#show', as: :embedded_viewer
+
   root to: redirect(path: '/en')
 end
